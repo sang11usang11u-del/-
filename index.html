@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_preview.jpg?v=6" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/?v=6" />
+  <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/?v=8" />
   <style>
     :root {
       --bg: #111214;
@@ -461,6 +461,19 @@
       padding: 3px 9px;
       border-radius: 6px;
     }
+    .source-row {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255,255,255,0.12);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .source-row b { color: var(--cream); font-weight: 700; }
+    .source-row a { color: var(--gold); text-decoration: underline; word-break: break-all; }
     .empty {
       text-align: center;
       padding: 40px 16px;
@@ -838,54 +851,6 @@ window.GUIDE_DATA = {
   ],
   "items": [
     {
-      "id": 8,
-      "date": "2026-12-16",
-      "category": "온도·서빙품질",
-      "cardImage": "https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/card_08.jpg",
-      "title": "기다림 제로 '테이블 하이볼·사워' 빠른 서빙 세팅",
-      "summary": "주류 주문 후 기다리는 시간이 사라지면 ==1인당 평균 4~5잔==까지 술 소비량이 자연스럽게 늘어납니다.",
-      "why": "바쁜 피크 타임에 하이볼이나 생맥주가 늦게 나오면 손님이 추가 주문을 망설이게 됩니다. 기다림 없이 바로 따라 마실 수 있는 구조나 초고속 서빙 세팅을 갖추면 홀 서빙 부담은 줄고 술 회전율은 크게 올라갑니다.",
-      "steps": [
-        "고깃집·양고기·이자카야 등 회전이 빠른 매장은 ==테이블 하이볼 타워나 대용량 원액·탄산 시스템== 도입을 검토한다.",
-        "일반 홀 매장도 피크 시간대 전용 탄산수·얼음·레몬 슬라이스를 바 바로 옆에 미리 소분해 서빙 시간을 절반으로 줄인다.",
-        "술이 빠르게 도는 만큼 마진이 좋은 구이·꼬치·사이드 안주를 함께 권해 전체 객단가를 끌어올린다."
-      ],
-      "effect": "주문 대기 스트레스가 사라져 ==테이블당 주류 소비량이 눈에 띄게 증가==하고 홀 인력 부담도 줄어듭니다.",
-      "targets": ["고깃집", "양고기", "이자카야", "호프·포차"]
-    },
-    {
-      "id": 7,
-      "date": "2026-12-16",
-      "category": "메뉴·페어링",
-      "cardImage": "https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/card_07.jpg",
-      "title": "3단 가격(송죽매) 메뉴판 + 착석 30분 추가 주문 설계",
-      "summary": "주류·세트를 ==저·중·고 3단계 가격==으로 배치하면 중간 가격대가 가장 잘 팔리고, ==착석 30분 뒤==가 추가 주문 황금 타이밍입니다.",
-      "why": "메뉴가 두 가지만 있으면 싼 쪽으로 쏠리지만, 고가 프리미엄 라인을 하나 세워 두면 중간 가격대가 합리적으로 보여 선택률이 높아집니다. 또한 첫 잔을 비우는 30분 시점에 맞춰 가볍게 말을 건네면 추가 주문이 쉽습니다.",
-      "steps": [
-        "주류 메뉴판에 고가 프리미엄 주류를 기준점으로 두고 ==가장 팔고 싶은 주류를 중간 가격(추천 표시)==에 배치한다.",
-        "단품 안주 옆에 '안주+주류 세트'를 나란히 적어 자연스럽게 세트로 시키도록 유도한다.",
-        "손님이 자리에 앉은 지 30분쯤 지났을 때 물·앞접시를 챙기며 다음 술이나 어울리는 추가 안주를 권한다."
-      ],
-      "effect": "주력 중간가 주류의 회전이 빨라지고 ==테이블당 평균 객단가와 추가 주문율==이 함께 올라갑니다.",
-      "targets": ["전 업종", "이자카야", "한식·주점", "양식·와인바"]
-    },
-    {
-      "id": 6,
-      "date": "2026-12-16",
-      "category": "접객·추가주문",
-      "cardImage": "https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/card_06.jpg",
-      "title": "메뉴판 '요리별 추천 사케·증류주 1종' 지정 및 2잔째 권유",
-      "summary": "가벼운 안주 손님도 사케·증류주를 시키면 객단가가 크게 뜁니다. 고민하지 않게 ==요리마다 딱 1종만 추천 술==을 정해 주세요.",
-      "why": "손님은 술 종류가 너무 많으면 고르기 어려워 익숙한 소주·맥주만 시킵니다. 메뉴판에 요리별 추천 술 1병(또는 1잔)을 딱 짚어 두고, 음식이 나갈 때와 두 번째 잔 타이밍에 권유하면 선택 부담이 사라집니다.",
-      "steps": [
-        "매장의 대표 요리·안주마다 가장 어울리는 ==사케나 증류주 딱 1종씩을 지정==해 메뉴판 음식 이름 바로 옆에 적는다.",
-        "음식을 테이블에 내려놓는 직후 '이 요리에 제일 잘 어울리는 술'로 가볍게 한 번 안내한다.",
-        "첫 잔이 거의 비어 갈 때쯤 두 번째 잔이나 도수가 다른 추천 주류를 이어서 제안한다."
-      ],
-      "effect": "술 고르는 망설임이 줄어 ==사케·증류주 주문 비중과 테이블 객단가==가 함께 상승합니다.",
-      "targets": ["이자카야", "일식·오뎅바", "한식·주점", "고기·전골"]
-    },
-    {
       "id": 5,
       "date": "2026-12-16",
       "category": "단골·재방문",
@@ -899,7 +864,9 @@ window.GUIDE_DATA = {
         "지역 전통주나 특색 있는 주류 세트를 시그니처 안주와 묶어 '이 집에서만 마실 수 있는 한 상'을 만든다."
       ],
       "effect": "신규 모객 부담을 줄이면서 ==단골 비중과 월별 안정적인 주류 매출==을 크게 끌어올릴 수 있습니다.",
-      "targets": ["전 업종", "한식·주점", "고깃집", "포차"]
+      "targets": ["전 업종", "한식·주점", "고깃집", "포차"],
+      "source": "나사장 F&B 브리프 (2026-12-16)",
+      "sourceUrl": "https://www.nasajang.co.kr/post.php?id=2279"
     },
     {
       "id": 4,
@@ -915,7 +882,8 @@ window.GUIDE_DATA = {
         "안주와 함께 찍기 좋은 병·전용 잔 구성을 눈에 띄는 선반에 소품처럼 배치한다."
       ],
       "effect": "별도 설명을 붙이지 않아도 ==신상·고마진 주류 첫 주문 전환율==이 눈에 띄게 올라갑니다.",
-      "targets": ["전 업종", "이자카야", "호프·포차", "고깃집"]
+      "targets": ["전 업종", "이자카야", "호프·포차", "고깃집"],
+      "source": "동림주류 현장 영업·서빙 실무 가이드 (2026-12-16)"
     },
     {
       "id": 3,
@@ -931,7 +899,8 @@ window.GUIDE_DATA = {
         "정리하면서 '시원한 새 병이나 다른 주류도 한 번 곁들여 보실래요?'처럼 부담 없는 한마디를 건넨다."
       ],
       "effect": "어색한 권유 없이도 ==테이블당 2차·3차 추가 주문 빈도==를 안정적으로 높일 수 있습니다.",
-      "targets": ["전 업종", "고깃집", "호프·치킨", "한식·주점"]
+      "targets": ["전 업종", "고깃집", "호프·치킨", "한식·주점"],
+      "source": "동림주류 현장 영업·서빙 실무 가이드 (2026-12-16)"
     },
     {
       "id": 2,
@@ -947,7 +916,8 @@ window.GUIDE_DATA = {
         "처음 시키는 손님의 부담을 줄이기 위해 '잔술' 또는 '소용량 페어링 세트'를 1가지 이상 넣는다."
       ],
       "effect": "단순 소주·맥주 회전에서 벗어나 ==테이블당 주류 종류가 1종 이상 늘어나고==, 고마진 주류 주문 비중이 올라갑니다.",
-      "targets": ["한식·고기", "이자카야", "호프·포차", "양식·와인바"]
+      "targets": ["한식·고기", "이자카야", "호프·포차", "양식·와인바"],
+      "source": "동림주류 현장 영업·서빙 실무 가이드 (2026-12-16)"
     },
     {
       "id": 1,
@@ -963,7 +933,8 @@ window.GUIDE_DATA = {
         "주류 주문이 들어가면 안주가 나오기 전이라도 3분 이내에 첫 잔과 기본 찬, 앞접시를 먼저 내는 동선을 정한다."
       ],
       "effect": "'여기 술이 유독 시원하고 맛있다'는 인식이 생기면 첫 병을 비우는 시간이 짧아져 ==테이블당 평균 0.5~1병 추가 주문==을 기대할 수 있습니다.",
-      "targets": ["전 업종", "고깃집", "호프·치킨", "포차"]
+      "targets": ["전 업종", "고깃집", "호프·치킨", "포차"],
+      "source": "동림주류 현장 영업·서빙 실무 가이드 (2026-12-16)"
     }
   ]
 };
@@ -1082,6 +1053,15 @@ window.GUIDE_DATA = {
           '</div>'
         : "";
 
+      var sourceText = it.source ? esc(it.source) : "";
+      var sourceHtml = (sourceText || it.sourceUrl)
+        ? '<div class="source-row"><b>출처:</b> ' +
+            (it.sourceUrl
+              ? '<a href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener">' + (sourceText || esc(it.sourceUrl)) + '</a>'
+              : '<span>' + sourceText + '</span>') +
+          '</div>'
+        : "";
+
       return (
         '<article class="card">' +
           '<div class="card-top">' +
@@ -1098,6 +1078,7 @@ window.GUIDE_DATA = {
           '<div class="box"><div class="box-title">✅ 매장에서 바로 할 준비</div><ol class="steps">' + stepsHtml + "</ol></div>" +
           '<div class="effect"><b>기대 효과:</b> ' + fmt(it.effect) + "</div>" +
           '<div class="targets">' + targetsHtml + "</div>" +
+          sourceHtml +
         "</article>"
       );
     }).join("");
@@ -1208,7 +1189,7 @@ window.GUIDE_DATA = {
   // --- 상단 공유 버튼 ---
   var shareBtn = document.getElementById("shareBtn");
   var sharePanel = document.getElementById("sharePanel");
-  var PUBLIC_URL = "https://sang11usang11u-del.github.io/-liquor-guide/?v=6";
+  var PUBLIC_URL = "https://sang11usang11u-del.github.io/-liquor-guide/?v=8";
   if (shareBtn && sharePanel) {
     shareBtn.addEventListener("click", function () {
       if (navigator.share) {
