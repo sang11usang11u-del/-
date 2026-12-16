@@ -867,16 +867,9 @@
       </div>
     </div>
     <div class="share-panel" id="sharePanel">
-      <div style="font-weight:800;color:#f0c065;margin-bottom:6px;">💬 카톡·문자 공유용 텍스트 (아래 복사 버튼만 누르시면 돼요!)</div>
-      <textarea id="shareTextBox" readonly rows="5" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.22);background:rgba(10,13,20,0.85);color:#f7f2e7;font-size:12.5px;line-height:1.55;resize:none;font-family:inherit;">[동림주류 · 주류해결사 주상돈 상무]
-매장 주류 매출 올리는 검증된 실전 가이드 모음입니다!
-아래 링크에서 바로 확인하시고, 맨 아래 명함 다운받아 지인·사장님께 소개해 주시면 샘플 주류도 챙겨 드려요 🥃
-
-👉 https://sang11usang11u-del.github.io/-liquor-guide/</textarea>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center;">
-        <button type="button" id="copyShareTextBtn" style="padding:8px 14px;border-radius:8px;border:0;background:#fee500;color:#191919;font-weight:900;font-size:13px;cursor:pointer;">📋 공유 텍스트 전체 복사</button>
-        <a href="https://sang11usang11u-del.github.io/-liquor-guide/" style="display:inline-block;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.12);color:#fff;font-weight:700;font-size:12.5px;text-decoration:none;">🌐 웹에서 열기</a>
-        <span id="copyShareStatus" style="font-size:12px;color:#f0c065;font-weight:700;"></span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <a href="https://sang11usang11u-del.github.io/-liquor-guide/" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#fee500;color:#191919;font-weight:900;font-size:13px;text-decoration:none;">💬 웹에서 열어 카톡 공유하기</a>
+        <span class="share-url">https://sang11usang11u-del.github.io/-liquor-guide/</span>
       </div>
     </div>
   </header>
@@ -946,7 +939,7 @@
         <img id="namecardImg" src="namecard_joosangdon.jpg" alt="동림주류 주상돈 상무 명함" />
       </div>
       <div class="namecard-actions">
-        <button type="button" class="btn-download" id="downloadNamecardBtn">📥 명함 이미지 다운받기</button>
+        <a class="btn-download" id="downloadNamecardBtn" href="namecard_joosangdon.jpg" download="동림주류_주상돈상무_명함.jpg">📥 명함 이미지 다운받기</a>
         <a class="btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
       </div>
       <div class="namecard-tip">명함 이미지를 누르면 크게 볼 수 있고, 위 버튼으로 바로 저장해 카톡·문자로 전달할 수 있어요.</div>
@@ -1272,29 +1265,20 @@ window.GUIDE_DATA = {
 
   renderLiquors();
 
-  // --- 상단 공유 버튼 (누르면 공유 텍스트 바로 표시 + 원터치 복사) ---
+  // --- 상단 공유 버튼 (누르면 바로 공유 시트 오픈, 미지원 환경은 웹으로 이동) ---
   var shareBtn = document.getElementById("shareBtn");
-  var sharePanel = document.getElementById("sharePanel");
-  var shareTextBox = document.getElementById("shareTextBox");
-  var copyShareBtn = document.getElementById("copyShareTextBtn");
-  var copyShareStatus = document.getElementById("copyShareStatus");
-  if (shareBtn && sharePanel) {
+  var PUBLIC_URL = "https://sang11usang11u-del.github.io/-liquor-guide/";
+  if (shareBtn) {
     shareBtn.addEventListener("click", function () {
-      var opened = sharePanel.classList.toggle("show");
-      if (opened && shareTextBox) {
-        shareTextBox.focus();
-        shareTextBox.select();
+      if (navigator.share) {
+        navigator.share({
+          title: "주류 소비 증대 매장 실전 가이드 · 주류해결사",
+          url: PUBLIC_URL
+        }).catch(function () {});
+        return;
       }
-    });
-  }
-  if (copyShareBtn && shareTextBox) {
-    copyShareBtn.addEventListener("click", function () {
-      shareTextBox.focus();
-      shareTextBox.select();
-      try { document.execCommand("copy"); } catch (e) {}
-      if (copyShareStatus) copyShareStatus.textContent = "✅ 선택/복사 완료! 카톡에 붙여넣기 하세요.";
-      copyShareBtn.textContent = "✅ 복사됨!";
-      setTimeout(function () { copyShareBtn.textContent = "📋 공유 텍스트 전체 복사"; }, 2200);
+      var panel = document.getElementById("sharePanel");
+      if (panel) panel.classList.toggle("show");
     });
   }
 
@@ -1311,36 +1295,27 @@ window.GUIDE_DATA = {
     });
   }
 
-  var dlBtn = document.getElementById("downloadNamecardBtn");
-  if (dlBtn && namecardImg) {
-    dlBtn.addEventListener("click", function () {
-      var filename = "동림주류_주상돈상무_명함.jpg";
-      var triggerDownload = function (href) {
-        var a = document.createElement("a");
-        a.href = href;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-      };
-      fetch(namecardImg.getAttribute("src"))
-        .then(function (r) { return r.blob(); })
-        .then(function (blob) {
-          var url = URL.createObjectURL(blob);
-          triggerDownload(url);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-        })
-        .catch(function () {
-          try {
-            var cv = document.createElement("canvas");
-            cv.width = namecardImg.naturalWidth || 1200;
-            cv.height = namecardImg.naturalHeight || 750;
-            cv.getContext("2d").drawImage(namecardImg, 0, 0);
-            triggerDownload(cv.toDataURL("image/jpeg", 0.92));
-          } catch (e) {
-            triggerDownload(namecardImg.src);
-          }
-        });
+  // 명함 이미지를 data: URL로 미리 변환해 <a download> href에 직접 연결 (미니앱·웹 모두 즉시 저장)
+  var dlLink = document.getElementById("downloadNamecardBtn");
+  function prepareNamecardDataUrl() {
+    if (!dlLink || !namecardImg || !namecardImg.naturalWidth) return;
+    try {
+      var cv = document.createElement("canvas");
+      cv.width = namecardImg.naturalWidth;
+      cv.height = namecardImg.naturalHeight;
+      cv.getContext("2d").drawImage(namecardImg, 0, 0);
+      dlLink.setAttribute("href", cv.toDataURL("image/jpeg", 0.92));
+    } catch (e) {}
+  }
+  if (namecardImg) {
+    if (namecardImg.complete) prepareNamecardDataUrl();
+    else namecardImg.addEventListener("load", prepareNamecardDataUrl);
+  }
+  if (dlLink) {
+    dlLink.addEventListener("click", function () {
+      if ((dlLink.getAttribute("href") || "").indexOf("data:") !== 0) {
+        prepareNamecardDataUrl();
+      }
     });
   }
 })();
