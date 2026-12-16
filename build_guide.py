@@ -128,6 +128,9 @@ def main():
     for lq in data.get("newLiquors", []):
         if lq.get("image"):
             imgs.add(lq["image"])
+    for rc in data.get("recommendedLiquors", []):
+        if rc.get("image"):
+            imgs.add(rc["image"])
 
     for img in sorted(imgs):
         deploy_html = deploy_html.replace(f'"{img}"', f'"{RAW_BASE}{img}"')

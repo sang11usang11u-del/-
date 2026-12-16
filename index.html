@@ -909,6 +909,38 @@
       font-size: 11.5px;
       font-weight: 700;
     }
+    .rec-img-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: zoom-in;
+    }
+    .rec-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .rec-benefits {
+      background: rgba(229, 169, 60, 0.08);
+      border: 1px solid rgba(229, 169, 60, 0.25);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: grid;
+      gap: 5px;
+    }
+    .rec-benefits-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+    .rec-benefit-item {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #eef1f6;
+    }
   </style>
 </head>
 <body>
@@ -1079,7 +1111,29 @@ window.GUIDE_DATA = {
       "note": "우리 쌀 증류 원액을 ==옹기에서 365일 숙성==해 깊은 풍미와 묵직한 여운을 담은 ==53도·750ml== 프리미엄 에디션입니다. 선물·접대·특별한 자리 추천 주류로 제안하기 좋습니다.\n\n==추천 업종==: 한식 다이닝·프리미엄 한우/고깃집·일식/오마카세·횟집·바/라운지·접대/기념일 전문 매장"
     }
   ],
-  "recommendedLiquors": [],
+  "recommendedLiquors": [
+    {
+      "badge": "2026 대한민국 주류대상 대상 · 매장 전용",
+      "title": "🍋 리치 레몬 사와 (Rich Lemon Sour)",
+      "subtitle": "용량 2.7L · 알코올 40% · 클린 보드카(61.2%) 정통 일본식 사와 베이스",
+      "image": "https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/rec_rich_lemon_sour.jpg",
+      "specs": [
+        { "label": "용량", "value": "2.7L 대용량" },
+        { "label": "도수", "value": "40% (리큐르)" },
+        { "label": "원재료", "value": "클린 보드카 61.2%" },
+        { "label": "제조사", "value": "일본 San Foods" }
+      ],
+      "desc": "시중 저가 주정(89.9%)과 인공 향료를 쓴 하이볼과 달리 오리지널 클린 보드카를 사용해 주정취·잡내 없이 상큼한 레몬 본연의 청량감을 살린 프리미엄 사와 베이스입니다.",
+      "benefits": [
+        "🎁 최초 입점 시 30ml 전용 펌프 & 전용잔 증정",
+        "⚡ 전용 펌프 1회(30ml) + 탄산수 150ml + 슬라이스 레몬 → 10초 만에 균일한 맛 완성",
+        "💰 2.7L 대용량 · 합리적 원가 구조로 바쁜 피크타임 회전율·마진 동시 확보",
+        "🏆 2026 대한민국 주류대상 대상 수상 · 일본 현지 이자카야 정통 레시피"
+      ],
+      "targets": ["이자카야", "일식·야키토리", "호프·주점", "포차", "고깃집·철판요리", "양식·펍", "치킨·튀김"],
+      "sourceUrl": "https://www.richsour.co.kr/PRODUCT"
+    }
+  ],
   "items": [
     {
       "id": 4,
@@ -1362,17 +1416,46 @@ window.GUIDE_DATA = {
       recGrid.innerHTML = '<div class="empty" style="grid-column:1/-1;margin:0;">주상돈 상무님이 직접 선별해 올리시는 추천 주류가 이곳에 표시됩니다.</div>';
     } else {
       recGrid.innerHTML = recs.map(function (r) {
+        var specsHtml = (r.specs || []).map(function (sp) {
+          return '<div class="spec-item"><div class="spec-k">' + esc(sp.label) + '</div><div class="spec-v">' + esc(sp.value) + '</div></div>';
+        }).join("");
+        var benefitsHtml = (r.benefits || []).length
+          ? '<div class="rec-benefits"><div class="rec-benefits-title">✨ 지원 서비스 & 매장 혜택</div>' +
+            r.benefits.map(function (b) { return '<div class="rec-benefit-item">' + esc(b) + "</div>"; }).join("") +
+            "</div>"
+          : "";
         var tgs = (r.targets || []).map(function (t) {
           return '<span class="rec-target">#' + esc(t) + "</span>";
         }).join("");
+        var imgHtml = r.image
+          ? '<div class="rec-img-wrap" data-zoom-src="' + esc(r.image) + '"><img class="rec-img" src="' + esc(r.image) + '" alt="' + esc(r.title || "") + '" /></div>'
+          : "";
+        var srcHtml = r.sourceUrl
+          ? '<div class="source-row" style="margin-top:4px;padding-top:6px;"><b>참고:</b> <a href="' + esc(r.sourceUrl) + '">리치사와 공식 제품 안내</a></div>'
+          : "";
         return '<article class="rec-card">' +
           '<span class="rec-badge">' + esc(r.badge || "") + "</span>" +
           '<div class="rec-title">' + esc(r.title || "") + "</div>" +
           '<div class="rec-sub">' + esc(r.subtitle || "") + "</div>" +
+          imgHtml +
+          (specsHtml ? '<div class="spec-grid">' + specsHtml + "</div>" : "") +
           '<div class="rec-desc">' + esc(r.desc || "") + "</div>" +
+          benefitsHtml +
           '<div class="rec-targets">' + tgs + "</div>" +
+          srcHtml +
         "</article>";
       }).join("");
+      recGrid.querySelectorAll(".rec-img-wrap").forEach(function (wrap) {
+        wrap.addEventListener("click", function () {
+          var modal = document.getElementById("imgModal");
+          var modalImg = document.getElementById("imgModalSrc");
+          var imgEl = wrap.querySelector("img");
+          if (modal && modalImg && imgEl) {
+            modalImg.src = imgEl.src;
+            modal.classList.add("open");
+          }
+        });
+      });
     }
   }
 
