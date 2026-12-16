@@ -118,6 +118,28 @@
       font-weight: 700;
       white-space: nowrap;
     }
+    .share-panel {
+      display: none;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 16px 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .share-panel.show { display: block; }
+    .share-url {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 6px 10px;
+      background: var(--bg);
+      border: 1px solid rgba(229, 169, 60, 0.35);
+      border-radius: 8px;
+      color: var(--gold);
+      font-weight: 700;
+      word-break: break-all;
+      user-select: all;
+    }
 
     /* Hero */
     .hero {
@@ -591,6 +613,10 @@
         <button type="button" class="share-btn" id="shareBtn">🔗 공유</button>
         <a class="tel-btn" href="tel:01045544145">📞 010-4554-4145</a>
       </div>
+    </div>
+    <div class="share-panel" id="sharePanel">
+      카톡·문자에 아래 주소를 길게 눌러 복사해 보내세요:<br />
+      <span class="share-url">https://sang11usang11u-del.github.io/-/</span>
     </div>
   </header>
 

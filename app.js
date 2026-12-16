@@ -192,23 +192,18 @@
 
   renderLiquors();
 
-  // --- 상단 공유 / 주소 복사 버튼 ---
+  // --- 상단 공유 버튼 ---
   var shareBtn = document.getElementById("shareBtn");
+  var sharePanel = document.getElementById("sharePanel");
   var PUBLIC_URL = "https://sang11usang11u-del.github.io/-/";
-  if (shareBtn) {
+  if (shareBtn && sharePanel) {
     shareBtn.addEventListener("click", function () {
+      sharePanel.classList.toggle("show");
       if (navigator.share) {
         navigator.share({
           title: "주류 소비 증대 매장 실전 가이드 · 주류해결사",
           text: "동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드",
           url: PUBLIC_URL
-        }).catch(function () {});
-        return;
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(PUBLIC_URL).then(function () {
-          shareBtn.textContent = "✓ 복사됨!";
-          setTimeout(function () { shareBtn.textContent = "🔗 공유"; }, 2200);
         }).catch(function () {});
       }
     });
