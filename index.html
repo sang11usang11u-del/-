@@ -857,7 +857,7 @@
       </a>
       <div class="top-subrow">
         <div class="top-actions">
-          <button type="button" class="share-btn" id="shareBtn">💬 카톡 공유</button>
+          <a class="share-btn" id="shareBtn" href="https://sang11usang11u-del.github.io/-liquor-guide/" style="text-decoration:none;">💬 카톡 공유</a>
           <a class="tel-btn" href="tel:01045544145">📞 010-4554-4145</a>
         </div>
         <div class="top-owner">
@@ -1265,20 +1265,18 @@ window.GUIDE_DATA = {
 
   renderLiquors();
 
-  // --- 상단 공유 버튼 (누르면 바로 공유 시트 오픈, 미지원 환경은 웹으로 이동) ---
+  // --- 상단 공유 버튼 (브라우저에서는 즉시 OS 공유 시트, 미니앱에서는 웹 주소로 이동) ---
   var shareBtn = document.getElementById("shareBtn");
   var PUBLIC_URL = "https://sang11usang11u-del.github.io/-liquor-guide/";
   if (shareBtn) {
-    shareBtn.addEventListener("click", function () {
+    shareBtn.addEventListener("click", function (e) {
       if (navigator.share) {
+        e.preventDefault();
         navigator.share({
           title: "주류 소비 증대 매장 실전 가이드 · 주류해결사",
           url: PUBLIC_URL
         }).catch(function () {});
-        return;
       }
-      var panel = document.getElementById("sharePanel");
-      if (panel) panel.classList.toggle("show");
     });
   }
 
