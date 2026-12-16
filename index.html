@@ -616,8 +616,8 @@
     </div>
     <div class="share-panel" id="sharePanel">
       카톡으로 바로 보내시려면 아래 버튼을 눌러 웹에서 열거나 주소를 길게 눌러 복사하세요:<br />
-      <a href="https://raw.githack.com/sang11usang11u-del/-/main/index.html" style="display:inline-block;margin-top:6px;margin-right:8px;padding:7px 12px;border-radius:8px;background:#fee500;color:#191919;font-weight:800;text-decoration:none;">💬 웹으로 열어 카톡 보내기</a>
-      <span class="share-url">https://raw.githack.com/sang11usang11u-del/-/main/index.html</span>
+      <a href="https://sang11usang11u-del.github.io/-/" style="display:inline-block;margin-top:6px;margin-right:8px;padding:7px 12px;border-radius:8px;background:#fee500;color:#191919;font-weight:800;text-decoration:none;">💬 웹으로 열어 카톡 보내기</a>
+      <span class="share-url">https://sang11usang11u-del.github.io/-/</span>
     </div>
   </header>
 
@@ -685,7 +685,7 @@ window.GUIDE_DATA = {
       "date": "2026-12-16",
       "brand": "HiddenGem",
       "title": "Wo·K 원샷바이주",
-      "image": "liquor_wok_oneshot.jpg",
+      "image": "https://raw.githubusercontent.com/sang11usang11u-del/-/main/liquor_wok_oneshot.jpg",
       "specs": [
         { "label": "주종", "value": "청향형 백주" },
         { "label": "용량", "value": "45ml" },
@@ -926,7 +926,7 @@ window.GUIDE_DATA = {
       return (
         '<article class="liquor-card">' +
           (item.image
-            ? '<div class="liquor-img-wrap"><img class="liquor-img" src="' + "https://raw.githubusercontent.com/sang11usang11u-del/-/main/" + esc(item.image) + '" alt="' + esc(item.title) + '" /></div>'
+            ? '<div class="liquor-img-wrap"><img class="liquor-img" src="' + esc(item.image) + '" alt="' + esc(item.title) + '" /></div>'
             : "") +
           '<div class="liquor-body">' +
             '<div class="liquor-meta">' +
@@ -959,7 +959,7 @@ window.GUIDE_DATA = {
   // --- 상단 공유 버튼 ---
   var shareBtn = document.getElementById("shareBtn");
   var sharePanel = document.getElementById("sharePanel");
-  var PUBLIC_URL = "https://raw.githack.com/sang11usang11u-del/-/main/index.html";
+  var PUBLIC_URL = "https://sang11usang11u-del.github.io/-/";
   if (shareBtn && sharePanel) {
     shareBtn.addEventListener("click", function () {
       if (navigator.share) {
