@@ -952,6 +952,19 @@
     <img id="imgModalSrc" src="" alt="카드뉴스 크게 보기" />
   </div>
 
+  <div class="img-modal" id="kakaoShareModal" style="padding:20px;">
+    <div style="background:#1c1f26;border:1px solid rgba(229,169,60,0.45);border-radius:18px;max-width:360px;width:100%;padding:22px 18px;text-align:center;color:#f5f2eb;box-shadow:0 20px 50px rgba(0,0,0,0.6);">
+      <div style="font-size:16px;font-weight:800;color:#e5a93c;margin-bottom:8px;">💬 카톡 공유 안내</div>
+      <p id="kakaoCopyMsg" style="margin:0 0 14px;font-size:13.5px;line-height:1.6;color:#d8dce5;">
+        페이지 주소가 복사되었어요!<br />카톡 대화창에 바로 붙여넣어 공유할 수 있습니다.
+      </p>
+      <div style="display:grid;gap:8px;">
+        <button type="button" id="kakaoOpenExternalBtn" style="padding:12px 14px;border-radius:11px;border:none;background:linear-gradient(135deg,#e5a93c,#d48920);color:#111214;font-weight:900;font-size:14px;cursor:pointer;">🌐 외부 브라우저로 열어 바로 공유</button>
+        <button type="button" id="kakaoShareCloseBtn" style="padding:10px 14px;border-radius:11px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:#d8dce5;font-weight:700;font-size:13px;cursor:pointer;">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <script>
 window.GUIDE_DATA = {
   "updatedAt": "2026-12-16",
@@ -1261,9 +1274,32 @@ window.GUIDE_DATA = {
 
   renderLiquors();
 
-  // --- 상단 공유 버튼 (브라우저에서는 즉시 OS 공유 시트, 미니앱에서는 웹 주소로 이동) ---
+  // --- 상단 공유 버튼 (브라우저: OS 공유 시트 / 카톡 인앱: 주소 자동 복사+외부 브라우저 열기 / 미니앱: 웹 주소 이동) ---
   var shareBtn = document.getElementById("shareBtn");
   var PUBLIC_URL = "https://sang11usang11u-del.github.io/-liquor-guide/";
+  var isKakao = /KAKAOTALK/i.test(navigator.userAgent || "");
+  var kakaoShareModal = document.getElementById("kakaoShareModal");
+  var kakaoOpenExternalBtn = document.getElementById("kakaoOpenExternalBtn");
+  var kakaoShareCloseBtn = document.getElementById("kakaoShareCloseBtn");
+  var kakaoCopyMsg = document.getElementById("kakaoCopyMsg");
+
+  function copyPublicUrl() {
+    var copied = false;
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = PUBLIC_URL;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, PUBLIC_URL.length);
+      copied = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (err) {}
+    return copied;
+  }
+
   if (shareBtn) {
     shareBtn.addEventListener("click", function (e) {
       if (navigator.share) {
@@ -1272,7 +1308,32 @@ window.GUIDE_DATA = {
           title: "주류 소비 증대 매장 실전 가이드 · 주류해결사",
           url: PUBLIC_URL
         }).catch(function () {});
+        return;
       }
+      if (isKakao && kakaoShareModal) {
+        e.preventDefault();
+        var ok = copyPublicUrl();
+        if (kakaoCopyMsg) {
+          kakaoCopyMsg.innerHTML = ok
+            ? "페이지 주소가 복사되었어요!<br />카톡 대화창에 바로 붙여넣어 공유할 수 있습니다."
+            : "아래 버튼을 눌러 외부 브라우저로 열면<br />카톡 공유 창이 바로 뜹니다.";
+        }
+        kakaoShareModal.classList.add("open");
+      }
+    });
+  }
+
+  if (kakaoOpenExternalBtn) {
+    kakaoOpenExternalBtn.addEventListener("click", function () {
+      window.location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(PUBLIC_URL);
+    });
+  }
+  if (kakaoShareCloseBtn && kakaoShareModal) {
+    kakaoShareCloseBtn.addEventListener("click", function () {
+      kakaoShareModal.classList.remove("open");
+    });
+    kakaoShareModal.addEventListener("click", function (e) {
+      if (e.target === kakaoShareModal) kakaoShareModal.classList.remove("open");
     });
   }
 
