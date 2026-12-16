@@ -867,9 +867,17 @@
       </div>
     </div>
     <div class="share-panel" id="sharePanel">
-      카톡으로 바로 보내시려면 아래 버튼을 눌러 웹에서 열거나 주소를 길게 눌러 복사하세요:<br />
-      <a href="https://sang11usang11u-del.github.io/-liquor-guide/" style="display:inline-block;margin-top:6px;margin-right:8px;padding:7px 12px;border-radius:8px;background:#fee500;color:#191919;font-weight:800;text-decoration:none;">💬 웹으로 열어 카톡 보내기</a>
-      <span class="share-url">https://sang11usang11u-del.github.io/-liquor-guide/</span>
+      <div style="font-weight:800;color:#f0c065;margin-bottom:6px;">💬 카톡·문자 공유용 텍스트 (아래 복사 버튼만 누르시면 돼요!)</div>
+      <textarea id="shareTextBox" readonly rows="5" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.22);background:rgba(10,13,20,0.85);color:#f7f2e7;font-size:12.5px;line-height:1.55;resize:none;font-family:inherit;">[동림주류 · 주류해결사 주상돈 상무]
+매장 주류 매출 올리는 검증된 실전 가이드 모음입니다!
+아래 링크에서 바로 확인하시고, 맨 아래 명함 다운받아 지인·사장님께 소개해 주시면 샘플 주류도 챙겨 드려요 🥃
+
+👉 https://sang11usang11u-del.github.io/-liquor-guide/</textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center;">
+        <button type="button" id="copyShareTextBtn" style="padding:8px 14px;border-radius:8px;border:0;background:#fee500;color:#191919;font-weight:900;font-size:13px;cursor:pointer;">📋 공유 텍스트 전체 복사</button>
+        <a href="https://sang11usang11u-del.github.io/-liquor-guide/" style="display:inline-block;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.12);color:#fff;font-weight:700;font-size:12.5px;text-decoration:none;">🌐 웹에서 열기</a>
+        <span id="copyShareStatus" style="font-size:12px;color:#f0c065;font-weight:700;"></span>
+      </div>
     </div>
   </header>
 
@@ -1245,23 +1253,40 @@ window.GUIDE_DATA = {
 
   renderLiquors();
 
-  // --- 상단 공유 버튼 ---
+  // --- 상단 공유 버튼 (누르면 공유 텍스트 바로 표시 + 원터치 복사) ---
   var shareBtn = document.getElementById("shareBtn");
   var sharePanel = document.getElementById("sharePanel");
-  var PUBLIC_URL = "https://sang11usang11u-del.github.io/-liquor-guide/";
+  var shareTextBox = document.getElementById("shareTextBox");
+  var copyShareBtn = document.getElementById("copyShareTextBtn");
+  var copyShareStatus = document.getElementById("copyShareStatus");
   if (shareBtn && sharePanel) {
     shareBtn.addEventListener("click", function () {
-      if (navigator.share) {
-        navigator.share({
-          title: "주류 소비 증대 매장 실전 가이드 · 주류해결사",
-          text: "동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드",
-          url: PUBLIC_URL
-        }).catch(function () {
-          sharePanel.classList.toggle("show");
-        });
-        return;
+      var opened = sharePanel.classList.toggle("show");
+      if (opened && shareTextBox) {
+        shareTextBox.focus();
+        shareTextBox.select();
       }
-      sharePanel.classList.toggle("show");
+    });
+  }
+  if (copyShareBtn && shareTextBox) {
+    copyShareBtn.addEventListener("click", function () {
+      var text = shareTextBox.value;
+      var done = function () {
+        if (copyShareStatus) copyShareStatus.textContent = "✅ 복사 완료! 카톡에 바로 붙여넣기 하세요.";
+        copyShareBtn.textContent = "✅ 복사됨!";
+        setTimeout(function () { copyShareBtn.textContent = "📋 공유 텍스트 전체 복사"; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          shareTextBox.select();
+          document.execCommand("copy");
+          done();
+        });
+      } else {
+        shareTextBox.select();
+        document.execCommand("copy");
+        done();
+      }
     });
   }
 
