@@ -1079,36 +1079,7 @@ window.GUIDE_DATA = {
       "note": "우리 쌀 증류 원액을 ==옹기에서 365일 숙성==해 깊은 풍미와 묵직한 여운을 담은 ==53도·750ml== 프리미엄 에디션입니다. 선물·접대·특별한 자리 추천 주류로 제안하기 좋습니다.\n\n==추천 업종==: 한식 다이닝·프리미엄 한우/고깃집·일식/오마카세·횟집·바/라운지·접대/기념일 전문 매장"
     }
   ],
-  "recommendedLiquors": [
-    {
-      "badge": "프리미엄 증류주",
-      "title": "🍶 화요 25·41·53 / 일품진로 1924",
-      "subtitle": "테이블 객단가·마진을 2~3배 높이는 접대·기념일 주력 라인업",
-      "desc": "일반 희석식 소주 외에 프리미엄 증류식 소주 1~2종만 메뉴판에 올려도 회식·접대·가족 외식 테이블의 주류 매출과 마진이 크게 올라갑니다.",
-      "targets": ["한식 다이닝", "프리미엄 고깃집", "일식·오마카세", "횟집", "접대 전문 매장"]
-    },
-    {
-      "badge": "하이볼 · 위스키",
-      "title": "🥃 산토리 가쿠빈 · 짐빔 · 기원 싱글몰트",
-      "subtitle": "첫 잔 주문율과 2030·여성 고객 재방문을 부르는 시그니처 라인업",
-      "desc": "전용 잔과 레몬·토닉 세팅만으로 시각적인 인증샷 포인트가 살아나, 가볍게 한 잔 즐기려는 젊은 층과 모임 손님의 추가 주문이 늘어납니다.",
-      "targets": ["이자카야", "호프·주점", "포차", "바·라운지", "양식·펍"]
-    },
-    {
-      "badge": "원샷 · 페어링",
-      "title": "🏮 Wo·K 원샷바이주 · 연태고량주 · 사케",
-      "subtitle": "병 단위 주문 부담을 낮춰 안주와 함께 회전율을 높이는 라인업",
-      "desc": "45ml 원샷 컵 백주나 소용량·팩사케를 갖추면 식사·반주 손님도 부담 없이 한 잔씩 추가 주문해 테이블 회전과 객단가가 함께 오릅니다.",
-      "targets": ["중식당", "양꼬치·마라탕", "포차", "이자카야", "꼬치·야키토리"]
-    },
-    {
-      "badge": "필수 회전 주류",
-      "title": "🍺 카스·테라·켈리 · 참이슬·진로·새로 + 음료",
-      "subtitle": "롯데칠성·코카콜라 대리점 직공급으로 안정적인 단가와 당일 직배송",
-      "desc": "매장 회전의 기본이 되는 맥주·소주와 칠성·코카콜라 음료까지 한 번에 납품받고, 냉장·생맥주 장비 관리까지 통합 케어 받으실 수 있습니다.",
-      "targets": ["전 업종", "한식·국밥", "치킨·호프", "고깃집", "프랜차이즈 가맹점"]
-    }
-  ],
+  "recommendedLiquors": [],
   "items": [
     {
       "id": 4,
@@ -1387,18 +1358,22 @@ window.GUIDE_DATA = {
   var recGrid = document.getElementById("recGrid");
   var recs = Array.isArray(data.recommendedLiquors) ? data.recommendedLiquors : [];
   if (recGrid) {
-    recGrid.innerHTML = recs.map(function (r) {
-      var tgs = (r.targets || []).map(function (t) {
-        return '<span class="rec-target">#' + esc(t) + "</span>";
+    if (recs.length === 0) {
+      recGrid.innerHTML = '<div class="empty" style="grid-column:1/-1;margin:0;">주상돈 상무님이 직접 선별해 올리시는 추천 주류가 이곳에 표시됩니다.</div>';
+    } else {
+      recGrid.innerHTML = recs.map(function (r) {
+        var tgs = (r.targets || []).map(function (t) {
+          return '<span class="rec-target">#' + esc(t) + "</span>";
+        }).join("");
+        return '<article class="rec-card">' +
+          '<span class="rec-badge">' + esc(r.badge || "") + "</span>" +
+          '<div class="rec-title">' + esc(r.title || "") + "</div>" +
+          '<div class="rec-sub">' + esc(r.subtitle || "") + "</div>" +
+          '<div class="rec-desc">' + esc(r.desc || "") + "</div>" +
+          '<div class="rec-targets">' + tgs + "</div>" +
+        "</article>";
       }).join("");
-      return '<article class="rec-card">' +
-        '<span class="rec-badge">' + esc(r.badge || "") + "</span>" +
-        '<div class="rec-title">' + esc(r.title || "") + "</div>" +
-        '<div class="rec-sub">' + esc(r.subtitle || "") + "</div>" +
-        '<div class="rec-desc">' + esc(r.desc || "") + "</div>" +
-        '<div class="rec-targets">' + tgs + "</div>" +
-      "</article>";
-    }).join("");
+    }
   }
 
   // --- 상단 공유 버튼 (브라우저: OS 공유 시트 / 카톡 인앱: 주소 자동 복사+외부 브라우저 열기 / 미니앱: 웹 주소 이동) ---
