@@ -741,6 +741,109 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    /* 명함 다운로드 & 지인 소개 샘플 주류 혜택 섹션 */
+    .namecard-sec {
+      margin-top: 38px;
+      padding: 24px 20px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(240,192,101,0.14), rgba(224,90,43,0.12) 45%, rgba(20,25,35,0.96));
+      border: 1.5px solid rgba(240,192,101,0.52);
+      box-shadow: 0 18px 42px rgba(0,0,0,0.42);
+      position: relative;
+      overflow: hidden;
+    }
+    .namecard-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff5a36, #e03e2d);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: 0 4px 12px rgba(224,62,45,0.38);
+    }
+    .namecard-sec h2 {
+      margin: 12px 0 6px;
+      font-size: 21px;
+      line-height: 1.35;
+      color: var(--cream);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .namecard-sec h2 span { color: var(--gold); }
+    .namecard-benefit {
+      margin: 0 0 16px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px dashed rgba(240,192,101,0.48);
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--cream);
+    }
+    .namecard-benefit b { color: var(--gold); font-weight: 800; }
+    .namecard-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: #f5efe6;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+      cursor: pointer;
+    }
+    .namecard-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .namecard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn-download {
+      flex: 1 1 210px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 0;
+      background: linear-gradient(135deg, #f0c065, #e69d2c);
+      color: #151923;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(240,192,101,0.28);
+    }
+    .btn-download:active { transform: translateY(1px); }
+    .btn-call {
+      flex: 1 1 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: var(--cream);
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .namecard-tip {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -821,6 +924,23 @@
       </div>
 
       <div class="liquor-track" id="liquorTrack"></div>
+    </section>
+
+    <section class="namecard-sec" id="namecard-share">
+      <span class="namecard-badge">🎁 지인·자영업자 소개 특별 혜택</span>
+      <h2>명함 저장하고 주변에 소개하면<br /><span>샘플 주류를 제공</span>해 드립니다!</h2>
+      <div class="namecard-benefit">
+        주변 지인이나 자영업자 사장님께 아래 <b>주상돈 상무 명함</b>을 전달·소개해 주세요!<br />
+        소개로 신규 상담·주류 거래가 연결되면 감사한 마음을 담아 <b>샘플 주류</b>를 챙겨 드립니다. 🥃
+      </div>
+      <div class="namecard-wrap" id="namecardPreview">
+        <img id="namecardImg" src="namecard_joosangdon.jpg" alt="동림주류 주상돈 상무 명함" />
+      </div>
+      <div class="namecard-actions">
+        <button type="button" class="btn-download" id="downloadNamecardBtn">📥 명함 이미지 다운받기</button>
+        <a class="btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
+      </div>
+      <div class="namecard-tip">명함 이미지를 누르면 크게 볼 수 있고, 위 버튼으로 바로 저장해 카톡·문자로 전달할 수 있어요.</div>
     </section>
 
     <footer>
@@ -1142,6 +1262,52 @@ window.GUIDE_DATA = {
         return;
       }
       sharePanel.classList.toggle("show");
+    });
+  }
+
+  var namecardPreview = document.getElementById("namecardPreview");
+  var namecardImg = document.getElementById("namecardImg");
+  if (namecardPreview && namecardImg) {
+    namecardPreview.addEventListener("click", function () {
+      var modal = document.getElementById("imgModal");
+      var modalImg = document.getElementById("imgModalSrc");
+      if (modal && modalImg) {
+        modalImg.src = namecardImg.src;
+        modal.classList.add("open");
+      }
+    });
+  }
+
+  var dlBtn = document.getElementById("downloadNamecardBtn");
+  if (dlBtn && namecardImg) {
+    dlBtn.addEventListener("click", function () {
+      var filename = "동림주류_주상돈상무_명함.jpg";
+      var triggerDownload = function (href) {
+        var a = document.createElement("a");
+        a.href = href;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      };
+      fetch(namecardImg.getAttribute("src"))
+        .then(function (r) { return r.blob(); })
+        .then(function (blob) {
+          var url = URL.createObjectURL(blob);
+          triggerDownload(url);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        })
+        .catch(function () {
+          try {
+            var cv = document.createElement("canvas");
+            cv.width = namecardImg.naturalWidth || 1200;
+            cv.height = namecardImg.naturalHeight || 750;
+            cv.getContext("2d").drawImage(namecardImg, 0, 0);
+            triggerDownload(cv.toDataURL("image/jpeg", 0.92));
+          } catch (e) {
+            triggerDownload(namecardImg.src);
+          }
+        });
     });
   }
 })();
