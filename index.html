@@ -1270,23 +1270,12 @@ window.GUIDE_DATA = {
   }
   if (copyShareBtn && shareTextBox) {
     copyShareBtn.addEventListener("click", function () {
-      var text = shareTextBox.value;
-      var done = function () {
-        if (copyShareStatus) copyShareStatus.textContent = "✅ 복사 완료! 카톡에 바로 붙여넣기 하세요.";
-        copyShareBtn.textContent = "✅ 복사됨!";
-        setTimeout(function () { copyShareBtn.textContent = "📋 공유 텍스트 전체 복사"; }, 2200);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(function () {
-          shareTextBox.select();
-          document.execCommand("copy");
-          done();
-        });
-      } else {
-        shareTextBox.select();
-        document.execCommand("copy");
-        done();
-      }
+      shareTextBox.focus();
+      shareTextBox.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      if (copyShareStatus) copyShareStatus.textContent = "✅ 선택/복사 완료! 카톡에 붙여넣기 하세요.";
+      copyShareBtn.textContent = "✅ 복사됨!";
+      setTimeout(function () { copyShareBtn.textContent = "📋 공유 텍스트 전체 복사"; }, 2200);
     });
   }
 
