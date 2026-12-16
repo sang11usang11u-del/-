@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Build static <a href> cards into work/alcohol-sales-guide/index.html and work/gh_pages_deploy/index.html."""
+import base64
 import html
 import json
 import pathlib
@@ -99,6 +100,19 @@ def main():
         flags=re.S,
     )
     assert n == 1, "Could not find #guideList block"
+
+    nc_path = ROOT / "namecard_joosangdon.jpg"
+    if nc_path.exists():
+        b64 = base64.b64encode(nc_path.read_bytes()).decode("ascii")
+        nc_script = f'<script id="namecardDataScript">window.NAMECARD_DATA_URL = "data:image/jpeg;base64,{b64}";</script>'
+        new_index = re.sub(
+            r'<script id="namecardDataScript">.*?</script>',
+            lambda _m: nc_script,
+            new_index,
+            count=1,
+            flags=re.S,
+        )
+
     (ROOT / "index.html").write_text(new_index, encoding="utf-8")
 
     # Build standalone deploy HTML
