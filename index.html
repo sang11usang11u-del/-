@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111214" />
+  <title>주류 소비 증대 매장 실전 가이드 · 주류해결사</title>
+  <style>
+    :root {
+      --bg: #111214;
+      --bg-elev: #181a1e;
+      --card: #1d2026;
+      --line: rgba(255, 255, 255, 0.1);
+      --cream: #f5efe6;
+      --muted: #a6aab5;
+      --gold: #e5a93c;
+      --orange: #e86f2c;
+      --ok: #38c172;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--cream);
+      line-height: 1.7;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .prog {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255,255,255,0.06);
+      z-index: 50;
+    }
+    .prog i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--orange));
+      transition: width 0.1s linear;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(17, 18, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-in {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--cream);
+    }
+    .seal {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 3px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .seal img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-tx b { display: block; font-size: 14px; letter-spacing: -0.02em; }
+    .brand-tx em { display: block; font-style: normal; font-size: 11px; color: var(--gold); }
+    .tel-btn {
+      text-decoration: none;
+      background: rgba(229, 169, 60, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(229, 169, 60, 0.35);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 16px 38px;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(232, 111, 44, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(229, 169, 60, 0.12), transparent 45%),
+        var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-in {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (min-width: 760px) {
+      .hero-in { grid-template-columns: 1.2fr 0.8fr; }
+    }
+    .hero-art {
+      background: #f4ede3;
+      border-radius: 20px;
+      padding: 10px;
+      border: 2px solid rgba(229, 169, 60, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      max-width: 380px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .hero-art img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 6vw, 44px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .hero h1 .hl { color: var(--gold); }
+    .hero-lead {
+      margin: 0 0 24px;
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 600px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .stat-pill {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .stat-pill span { display: block; font-size: 11.5px; color: var(--muted); }
+    .stat-pill b { display: block; font-size: 20px; font-weight: 900; color: var(--cream); margin-top: 2px; }
+    .stat-pill b.gold { color: var(--gold); }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      color: #111214;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--line);
+    }
+
+    /* Main */
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+    .controls {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--cream);
+      outline: none;
+    }
+    .search-box::placeholder { color: #6e7381; }
+    .search-box:focus { border-color: var(--gold); }
+    .chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-top: 12px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--gold);
+      color: #111214;
+      border-color: var(--gold);
+    }
+    .date-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 2px 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .date-select {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--cream);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+    }
+    .list { display: grid; gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { border-color: rgba(229, 169, 60, 0.45); }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badges { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .num {
+      font-size: 12px;
+      font-weight: 900;
+      color: #111214;
+      background: var(--gold);
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+    .cat {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffb884;
+      background: rgba(232, 111, 44, 0.16);
+      border: 1px solid rgba(232, 111, 44, 0.3);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .date-tag { font-size: 12px; color: var(--muted); }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .summary {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #d3d6df;
+    }
+    .box {
+      background: rgba(17, 18, 20, 0.65);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #e6e8ef;
+    }
+    .box-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 7px;
+    }
+    .steps {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .steps li { margin-bottom: 8px; }
+    .steps li:last-child { margin-bottom: 0; }
+    .effect {
+      background: rgba(56, 193, 114, 0.1);
+      border-left: 3px solid var(--ok);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #baf2cf;
+      margin-top: 12px;
+    }
+    .targets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+    .pt {
+      color: #fff;
+      font-weight: 800;
+      border-bottom: 2px solid #ff6b4a;
+      padding-bottom: 1px;
+    }
+    .target-tag {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.05);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      background: var(--bg-elev);
+      border-radius: 16px;
+      border: 1px dashed var(--line);
+    }
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    footer b { color: var(--cream); }
+
+    /* New Liquors Section (Horizontal Scroll) */
+    .new-sec {
+      margin-top: 42px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+      min-width: 0;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #111214;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    .sec-sub {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--cream);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .nav-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .liquor-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .liquor-track::-webkit-scrollbar { height: 6px; }
+    .liquor-track::-webkit-scrollbar-thumb {
+      background: rgba(229, 169, 60, 0.35);
+      border-radius: 999px;
+    }
+    .liquor-card {
+      flex: 0 0 min(340px, 86vw);
+      scroll-snap-align: start;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .liquor-img-wrap {
+      background: #0d0e10;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .liquor-img {
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+    .liquor-body {
+      padding: 16px 18px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .liquor-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .liquor-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(229, 169, 60, 0.14);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .liquor-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.35;
+    }
+    .liquor-tagline {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffb884;
+      background: rgba(232, 111, 44, 0.12);
+      border-left: 3px solid var(--orange);
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .spec-item {
+      background: rgba(17, 18, 20, 0.65);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 7px 10px;
+    }
+    .spec-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .spec-item b {
+      display: block;
+      font-size: 13px;
+      color: var(--cream);
+      margin-top: 1px;
+    }
+    .liquor-note {
+      margin: 0;
+      font-size: 13px;
+      color: #d3d6df;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <div class="prog"><i id="progBar"></i></div>
+
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="#top">
+        <span class="seal"><img src="donglim_logo.jpg" alt="동림주류 로고" /></span>
+        <span class="brand-tx"><b>주류해결사 · 동림주류</b><em>매장 주류 소비 증대 실전 아카이브</em></span>
+      </a>
+      <a class="tel-btn" href="tel:01045544145">📞 010-4554-4145</a>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-in">
+      <div>
+        <div class="kicker">EVERYDAY 2 ACTIONABLE PLAYS · 부산·경남·대구·울산 직배송</div>
+        <h1>첫 잔부터 추가 주문까지,<br><span class="hl">술이 팔리는 매장</span>의 준비</h1>
+        <p class="hero-lead">안주만 파는 매장에서 술 매출이 터지는 매장으로. 매일 2가지씩 쌓이는 실전 주류 세팅 노하우를 바로 적용해 보세요.</p>
+        <div class="stats-row" id="statsRow"></div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#archive">오늘의 실전 가이드 보기 ↓</a>
+          <a class="btn btn-ghost" href="#new-liquors">🆕 신상·최신 주류</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="hero_truck.jpg" alt="DONGLIM LIQUOR 주류해결사 주상돈 상무" />
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" id="archive">
+    <section class="controls">
+      <input id="searchInput" class="search-box" type="search" placeholder="키워드 검색 (예: 하이볼, 첫잔, 메뉴판, 페어링, 안주...)" />
+      <div class="chips" id="catChips"></div>
+    </section>
+
+    <div class="date-row">
+      <span id="countLabel">전체 0건</span>
+      <select id="dateSelect" class="date-select">
+        <option value="all">전체 날짜</option>
+      </select>
+    </div>
+
+    <div class="list" id="guideList"></div>
+
+    <section class="new-sec" id="new-liquors">
+      <div class="sec-head">
+        <div>
+          <span class="sec-badge">NEW ARRIVAL · 최신 주류 소식</span>
+          <h2>🆕 신상·최신 주류</h2>
+          <p class="sec-sub">새롭게 출시된 주류 포스터와 용량·도수·특징을 좌우로 넘겨 보실 수 있습니다.</p>
+        </div>
+        <div class="nav-btns">
+          <button type="button" class="nav-btn" id="liquorPrev" aria-label="이전 신상 주류">‹</button>
+          <button type="button" class="nav-btn" id="liquorNext" aria-label="다음 신상 주류">›</button>
+        </div>
+      </div>
+
+      <div class="liquor-track" id="liquorTrack"></div>
+    </section>
+
+    <footer>
+      <b>주류해결사 동림주류 · 주상돈 상무</b> (010-4554-4145)<br />
+      매일 오전 9시 30분 실전 가이드 2건 자동 누적
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    window.addEventListener("scroll", function () {
+      var h = document.documentElement;
+      var pct = h.scrollTop / (h.scrollHeight - h.clientHeight || 1) * 100;
+      document.getElementById("progBar").style.width = Math.min(100, Math.max(0, pct)) + "%";
+    }, { passive: true });
+  </script>
+</body>
+</html>
