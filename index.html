@@ -107,45 +107,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 6px;
       padding-top: 8px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
+      flex-wrap: nowrap;
     }
     .top-actions {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
+      flex-direction: row;
+      align-items: center;
       gap: 6px;
       flex-shrink: 0;
-    }
-    .top-owner {
-      text-align: right;
-      line-height: 1.35;
-    }
-    .top-owner .co {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .top-owner .who {
-      display: block;
-      font-size: 15px;
-      color: var(--cream);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .top-owner .who b {
-      color: var(--gold);
-      font-weight: 800;
     }
     .share-btn {
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.08);
       color: var(--cream);
-      padding: 7px 11px;
+      padding: 6px 9px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -156,11 +136,34 @@
       background: rgba(229, 169, 60, 0.14);
       color: var(--gold);
       border: 1px solid rgba(229, 169, 60, 0.35);
-      padding: 7px 12px;
+      padding: 6px 9px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
+    }
+    .top-owner {
+      text-align: right;
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .top-owner .co {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .top-owner .who {
+      display: block;
+      font-size: 13px;
+      color: var(--cream);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .top-owner .who b {
+      color: var(--gold);
+      font-weight: 800;
     }
     .share-panel {
       display: none;
@@ -677,7 +680,6 @@
         <div class="kicker">EVERYDAY 2 ACTIONABLE PLAYS · 부산·경남·대구·울산 직배송</div>
         <h1>첫 잔부터 추가 주문까지,<br><span class="hl">술이 팔리는 매장</span>의 준비</h1>
         <p class="hero-lead">안주만 파는 매장에서 술 매출이 터지는 매장으로. 매일 2가지씩 쌓이는 실전 주류 세팅 노하우를 바로 적용해 보세요.</p>
-        <div class="stats-row" id="statsRow"></div>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#archive">오늘의 실전 가이드 보기 ↓</a>
           <a class="btn btn-ghost" href="#new-liquors">🆕 신상·최신 주류</a>
@@ -848,11 +850,12 @@ window.GUIDE_DATA = {
   }
 
   function renderStats() {
+    var el = document.getElementById("statsRow");
+    if (!el) return;
     var dates = [];
     items.forEach(function (it) {
       if (dates.indexOf(it.date) === -1) dates.push(it.date);
     });
-    var el = document.getElementById("statsRow");
     el.innerHTML =
       '<div class="stat-pill"><span>누적 가이드</span><b class="gold">' + items.length + '건</b></div>' +
       '<div class="stat-pill"><span>축적 일수</span><b>' + dates.length + '일 차</b></div>' +
