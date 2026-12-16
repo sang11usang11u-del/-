@@ -195,7 +195,7 @@
   // --- 상단 공유 버튼 ---
   var shareBtn = document.getElementById("shareBtn");
   var sharePanel = document.getElementById("sharePanel");
-  var PUBLIC_URL = "https://sang11usang11u-del.github.io/-/";
+  var PUBLIC_URL = "https://raw.githack.com/sang11usang11u-del/-/main/index.html";
   if (shareBtn && sharePanel) {
     shareBtn.addEventListener("click", function () {
       sharePanel.classList.toggle("show");
