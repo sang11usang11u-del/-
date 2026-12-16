@@ -615,7 +615,8 @@
       </div>
     </div>
     <div class="share-panel" id="sharePanel">
-      카톡·문자에 아래 주소를 길게 눌러 복사해 보내세요:<br />
+      카톡으로 바로 보내시려면 아래 버튼을 눌러 웹에서 열거나 주소를 길게 눌러 복사하세요:<br />
+      <a href="https://raw.githack.com/sang11usang11u-del/-/main/index.html" style="display:inline-block;margin-top:6px;margin-right:8px;padding:7px 12px;border-radius:8px;background:#fee500;color:#191919;font-weight:800;text-decoration:none;">💬 웹으로 열어 카톡 보내기</a>
       <span class="share-url">https://raw.githack.com/sang11usang11u-del/-/main/index.html</span>
     </div>
   </header>
@@ -961,14 +962,17 @@ window.GUIDE_DATA = {
   var PUBLIC_URL = "https://raw.githack.com/sang11usang11u-del/-/main/index.html";
   if (shareBtn && sharePanel) {
     shareBtn.addEventListener("click", function () {
-      sharePanel.classList.toggle("show");
       if (navigator.share) {
         navigator.share({
           title: "주류 소비 증대 매장 실전 가이드 · 주류해결사",
           text: "동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드",
           url: PUBLIC_URL
-        }).catch(function () {});
+        }).catch(function () {
+          sharePanel.classList.toggle("show");
+        });
+        return;
       }
+      sharePanel.classList.toggle("show");
     });
   }
 })();
