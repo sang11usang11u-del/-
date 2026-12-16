@@ -1008,15 +1008,15 @@
 
     <section class="namecard-sec" id="namecard-share">
       <span class="namecard-badge">🎁 소개자 · 사장님 더블 감사 혜택</span>
-      <h2>명함 저장하고 주변에 소개하면<br /><span>두 분 모두에게 감사의 주류 선물</span>을 드립니다!</h2>
+      <h2>명함 공유하고 주변에 소개하면<br /><span>두 분 모두에게 감사의 주류 선물</span>을 드립니다!</h2>
       <div class="namecard-wrap" id="namecardPreview">
         <img id="namecardImg" src="namecard_joosangdon.jpg" alt="동림주류 주상돈 상무 명함" />
       </div>
       <div class="namecard-actions">
-        <a class="btn-download" id="downloadNamecardBtn" href="#" download="동림주류_주상돈상무_명함.jpg">📥 명함 이미지 다운받기</a>
+        <a class="btn-download" id="downloadNamecardBtn" href="#" download="동림주류_주상돈상무_명함.jpg">📤 명함 공유하기 (카톡·문자)</a>
         <a class="btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
       </div>
-      <div class="namecard-tip">명함 이미지를 누르면 크게 볼 수 있고, 위 버튼으로 바로 저장해 카톡·문자로 전달할 수 있어요.</div>
+      <div class="namecard-tip">위 버튼을 누르면 카톡·문자로 명함을 바로 보낼 수 있어요. 명함 이미지를 누르면 크게 볼 수 있습니다.</div>
     </section>
 
     <footer>
@@ -1450,24 +1450,26 @@ window.GUIDE_DATA = {
     });
   }
 
-  // 명함 이미지를 base64 -> Blob URL로 즉시 연결해 미니앱·웹·카톡 브라우저 모두에서 CORS 없이 바로 저장
+  // 명함 공유하기: 웹(navigator.share 파일 공유) + 미니앱(<a download> 공유 시트) 모두 지원
   var dlLink = document.getElementById("downloadNamecardBtn");
-  function dataUrlToBlobUrl(dataUrl) {
+  var namecardBlob = null;
+  function dataUrlToBlob(dataUrl) {
     try {
       var parts = dataUrl.split(",");
       var mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/jpeg";
       var bin = atob(parts[1]);
       var arr = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-      return URL.createObjectURL(new Blob([arr], { type: mime }));
+      return new Blob([arr], { type: mime });
     } catch (e) {
-      return dataUrl;
+      return null;
     }
   }
   function setupNamecardDownload() {
     if (!dlLink) return;
     if (window.NAMECARD_DATA_URL && window.NAMECARD_DATA_URL.indexOf("data:") === 0) {
-      dlLink.setAttribute("href", dataUrlToBlobUrl(window.NAMECARD_DATA_URL));
+      namecardBlob = dataUrlToBlob(window.NAMECARD_DATA_URL);
+      dlLink.setAttribute("href", namecardBlob ? URL.createObjectURL(namecardBlob) : window.NAMECARD_DATA_URL);
       return;
     }
     if (!namecardImg || !namecardImg.naturalWidth) return;
@@ -1476,13 +1478,48 @@ window.GUIDE_DATA = {
       cv.width = namecardImg.naturalWidth;
       cv.height = namecardImg.naturalHeight;
       cv.getContext("2d").drawImage(namecardImg, 0, 0);
-      dlLink.setAttribute("href", dataUrlToBlobUrl(cv.toDataURL("image/jpeg", 0.92)));
+      var dUrl = cv.toDataURL("image/jpeg", 0.92);
+      namecardBlob = dataUrlToBlob(dUrl);
+      dlLink.setAttribute("href", namecardBlob ? URL.createObjectURL(namecardBlob) : dUrl);
     } catch (e) {}
   }
   setupNamecardDownload();
   if (namecardImg && !window.NAMECARD_DATA_URL) {
     if (namecardImg.complete) setupNamecardDownload();
     else namecardImg.addEventListener("load", setupNamecardDownload);
+  }
+  if (dlLink) {
+    dlLink.addEventListener("click", function (e) {
+      if (navigator.share) {
+        if (namecardBlob && typeof File !== "undefined") {
+          try {
+            var file = new File([namecardBlob], "동림주류_주상돈상무_명함.jpg", { type: "image/jpeg" });
+            if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+              e.preventDefault();
+              navigator.share({
+                title: "동림주류 주상돈 상무 명함",
+                files: [file]
+              }).catch(function () {});
+              return;
+            }
+          } catch (err) {}
+        }
+        e.preventDefault();
+        navigator.share({
+          title: "동림주류 주상돈 상무 명함",
+          url: PUBLIC_URL + "#namecard-share"
+        }).catch(function () {});
+        return;
+      }
+      if (isKakao && kakaoShareModal) {
+        e.preventDefault();
+        if (kakaoOpenExternalBtn) {
+          kakaoOpenExternalBtn.setAttribute("href", "kakaotalk://web/openExternal?url=" + encodeURIComponent(PUBLIC_URL + "#namecard-share"));
+        }
+        copyPublicUrl();
+        kakaoShareModal.classList.add("open");
+      }
+    });
   }
 })();
 
