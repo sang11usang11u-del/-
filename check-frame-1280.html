@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>check 1280</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  iframe { display: block; width: 1280px; height: 800px; border: 0; }
+</style>
+</head>
+<body>
+<iframe id="f" src="index.html?v=chk1280b" title="1280 view"></iframe>
+<script>
+(function () {
+  var f = document.getElementById("f");
+  function jump() {
+    try {
+      var w = f.contentWindow, d = w.document;
+      var el = d.getElementById("guideNav");
+      if (!el) return;
+      var y = el.getBoundingClientRect().top + w.pageYOffset - 10;
+      w.scrollTo(0, y);
+    } catch (e) {}
+  }
+  f.addEventListener("load", jump);
+})();
+</script>
+</body>
+</html>
