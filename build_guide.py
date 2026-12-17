@@ -19,15 +19,9 @@ def fmt(s: str) -> str:
     return re.sub(r"==([^=]+)==", r'<span class="pt">\1</span>', esc(s))
 
 
-# 페이지(카드)별 테두리·배지 색 팔레트: 인접한 두 페이지의 색이 겹치지 않게 순환한다.
-PAGE_COLORS = [
-    ("#F5A623", "rgba(245, 166, 35, 0.20)"),   # 앰버 골드
-    ("#FF6B4A", "rgba(255, 107, 74, 0.20)"),   # 코랄
-    ("#2EC4B6", "rgba(46, 196, 182, 0.20)"),   # 에메랄드 민트
-    ("#4EA8DE", "rgba(78, 168, 222, 0.20)"),   # 스카이 블루
-    ("#84CC16", "rgba(132, 204, 22, 0.20)"),   # 라임
-    ("#A78BFA", "rgba(167, 139, 250, 0.20)"),  # 바이올렛
-]
+# 모든 페이지(카드) 테두리·배지 색을 하나로 통일한다: 굵은 레드.
+RED = "#EF4444"
+RED_SOFT = "rgba(239, 68, 68, 0.24)"
 
 
 def render_cards(items: list[dict]) -> str:
@@ -36,7 +30,7 @@ def render_cards(items: list[dict]) -> str:
     for idx, it in enumerate(sorted_items):
         page_no = idx + 1
         page_label = f"{page_no}페이지"
-        color, color_soft = PAGE_COLORS[idx % len(PAGE_COLORS)]
+        color, color_soft = RED, RED_SOFT
         steps_html = "".join(f"<li>{fmt(st)}</li>" for st in it.get("steps", []))
         targets_html = "".join(
             f'<span class="target-tag">#{esc(tg)}</span>' for tg in it.get("targets", [])
@@ -44,11 +38,8 @@ def render_cards(items: list[dict]) -> str:
         card_img = it.get("cardImage")
         visual_html = ""
         if card_img:
+            # 그림 카드는 토글 없이 카드 안에 처음부터 보이게 한다(누르면 라이트박스로 확대).
             visual_html = (
-                f'<div class="card-visual-bar">'
-                f'<button type="button" class="visual-toggle" data-visual="vis-{it["id"]}">🖼️ 쉬운 그림 카드로 보기</button>'
-                f'<span class="visual-hint">클릭하면 1장 요약 그림이 열려요</span>'
-                f"</div>"
                 f'<div class="card-visual-box" id="vis-{it["id"]}">'
                 f'<img src="{esc(card_img)}" alt="{esc(it["title"])} 그림 카드" loading="lazy" />'
                 f"</div>"
