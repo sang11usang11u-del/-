@@ -19,11 +19,24 @@ def fmt(s: str) -> str:
     return re.sub(r"==([^=]+)==", r'<span class="pt">\1</span>', esc(s))
 
 
+# 페이지(카드)별 테두리·배지 색 팔레트: 인접한 두 페이지의 색이 겹치지 않게 순환한다.
+PAGE_COLORS = [
+    ("#F5A623", "rgba(245, 166, 35, 0.20)"),   # 앰버 골드
+    ("#FF6B4A", "rgba(255, 107, 74, 0.20)"),   # 코랄
+    ("#2EC4B6", "rgba(46, 196, 182, 0.20)"),   # 에메랄드 민트
+    ("#4EA8DE", "rgba(78, 168, 222, 0.20)"),   # 스카이 블루
+    ("#84CC16", "rgba(132, 204, 22, 0.20)"),   # 라임
+    ("#A78BFA", "rgba(167, 139, 250, 0.20)"),  # 바이올렛
+]
+
+
 def render_cards(items: list[dict]) -> str:
     sorted_items = sorted(items, key=lambda x: x["id"], reverse=True)
     parts = []
-    for it in sorted_items:
-        num = str(it["id"]).zfill(2)
+    for idx, it in enumerate(sorted_items):
+        page_no = idx + 1
+        page_label = f"{page_no}페이지"
+        color, color_soft = PAGE_COLORS[idx % len(PAGE_COLORS)]
         steps_html = "".join(f"<li>{fmt(st)}</li>" for st in it.get("steps", []))
         targets_html = "".join(
             f'<span class="target-tag">#{esc(tg)}</span>' for tg in it.get("targets", [])
@@ -71,10 +84,11 @@ def render_cards(items: list[dict]) -> str:
             it.get("source", ""),
         ])
         parts.append(
-            f'<article class="card" data-cat="{esc(it.get("category", ""))}" '
-            f'data-date="{esc(it.get("date", ""))}" data-search="{esc(search_blob)}">'
+            f'<article class="card" data-page="{page_no}" data-cat="{esc(it.get("category", ""))}" '
+            f'data-date="{esc(it.get("date", ""))}" data-search="{esc(search_blob)}" '
+            f'style="--pc:{color};--pc-soft:{color_soft};">'
             f'<div class="card-top"><div class="badges">'
-            f'<span class="num">#{num}</span>'
+            f'<span class="num">{page_label}</span>'
             f'<span class="cat">{esc(it.get("category", ""))}</span>'
             f'</div><span class="date-tag">{esc(it.get("date", ""))}</span></div>'
             f'<h2>{esc(it.get("title", ""))}</h2>'
