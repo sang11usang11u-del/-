@@ -224,24 +224,6 @@
       height: auto;
       border-radius: 12px;
     }
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-    .kicker::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--orange);
-    }
     .hero h1 {
       margin: 0 0 22px;
       font-size: clamp(28px, 6vw, 44px);
@@ -507,18 +489,6 @@
       gap: 12px;
       margin-bottom: 16px;
     }
-    .sec-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #111214;
-      background: linear-gradient(135deg, var(--gold), var(--orange));
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
     .sec-head h2 {
       margin: 0;
       font-size: 22px;
@@ -768,21 +738,7 @@
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.02em;
-    }
-    .fr-cta-title {
-      margin: 13px 0 6px;
-      font-size: 21px;
-      line-height: 1.4;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: var(--cream);
-    }
-    .fr-cta-title span { color: var(--gold); }
-    .fr-cta-sub {
-      margin: 0 0 16px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #cfd3dd;
+      margin-bottom: 16px;
     }
     .fr-cta-btn {
       display: block;
@@ -1100,7 +1056,6 @@
     }
     @media (max-width: 480px) {
       .fr-cta { padding: 22px 16px 20px; }
-      .fr-cta-title { font-size: 19px; }
       .fr-cta-btn { font-size: 14px; padding: 16px 14px; }
       .fr-hero h2 { font-size: 21px; }
       .fr-grid { grid-template-columns: 1fr; }
@@ -1313,7 +1268,6 @@
   <section class="hero" id="top">
     <div class="hero-in">
       <div>
-        <div class="kicker">DOMESTIC VERIFIED PLAYS · 부산·경남·대구·울산 직배송</div>
         <h1>첫 잔부터 추가 주문까지,<br><span class="hl">술이 팔리는 매장</span>의 준비</h1>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#archive">오늘의 실전 가이드 보기 ↓</a>
@@ -1361,7 +1315,6 @@
     <section class="new-sec" id="new-liquors">
       <div class="sec-head">
         <div>
-          <span class="sec-badge">NEW ARRIVAL · 최신 주류 소식</span>
           <h2>🆕 신상 주류 브리핑</h2>
           <p class="sec-sub">새롭게 출시된 주류 포스터와 용량·도수·특징을 좌우로 넘겨 보실 수 있습니다.</p>
         </div>
@@ -1377,7 +1330,6 @@
     <section class="rec-sec" id="recommended-liquors">
       <div class="sec-head">
         <div>
-          <span class="sec-badge">CURATED LINEUP · 업종별 맞춤 제안</span>
           <h2>⭐ 추천 주류 라인업</h2>
           <p class="sec-sub">동림주류가 업종별 특성과 수익성에 맞춰 추천해 드리는 주류 라인업입니다.</p>
         </div>
@@ -1401,8 +1353,6 @@
 
     <section class="fr-cta" id="franchise">
       <span class="fr-cta-kicker">🏆 FRANCHISE MATCHING · 동림주류 거래 데이터</span>
-      <h2 class="fr-cta-title">업종별로 검증된 프랜차이즈,<br /><span>상무가 직접 골랐습니다</span></h2>
-      <p class="fr-cta-sub">업종별 검증 브랜드 · 창업 &amp; 업종변경 매칭</p>
       <a class="fr-cta-btn" id="frOpenBtn" href="#franchise">🏆 동림주류 주상돈 상무가 거래·검증한 추천 프랜차이즈 보기</a>
       <p class="fr-cta-note">누르면 업종별 추천 브랜드 창이 바로 열립니다</p>
     </section>
