@@ -6,8 +6,8 @@ import json
 import pathlib
 import re
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent / "alcohol-sales-guide"
-DEPLOY = pathlib.Path(__file__).resolve().parent
+ROOT = pathlib.Path("work/alcohol-sales-guide")
+DEPLOY = pathlib.Path("work/gh_pages_deploy")
 RAW_BASE = "https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/"
 
 
@@ -19,121 +19,75 @@ def fmt(s: str) -> str:
     return re.sub(r"==([^=]+)==", r'<span class="pt">\1</span>', esc(s))
 
 
-def short_line(it: dict) -> str:
-    """한 줄 요약: short 필드가 있으면 사용, 없으면 summary 첫 문장으로 줄인다."""
-    if it.get("short"):
-        return str(it["short"])
-    s = re.sub(r"==([^=]+)==", r"\1", str(it.get("summary") or "")).strip()
-    if len(s) <= 64:
-        return s
-    for i, ch in enumerate(s[:80]):
-        if ch in ".。!?" and i >= 22:
-            return s[: i + 1]
-    cut = s[:65]
-    if " " in cut:
-        cut = cut[: cut.rfind(" ")]
-    return cut + "…"
-
-
-def date_short(value: str) -> str:
-    m = re.match(r"\d{4}-(\d{2})-(\d{2})", str(value or ""))
-    return f"{m.group(1)}.{m.group(2)}" if m else str(value or "")
-
-
-def render_source(it: dict) -> str:
-    src_text = esc(it.get("source", ""))
-    src_url = it.get("sourceUrl", "")
-    src_links = it.get("sourceLinks") or []
-    if src_links:
-        inner = "".join(
-            f'<a href="{esc(lk.get("url", ""))}">{esc(lk.get("text", ""))}</a>'
-            for lk in src_links
-        )
-        return f'<div class="dt-src">출처 · {inner}</div>'
-    if src_url:
-        label = src_text or esc(src_url)
-        return f'<div class="dt-src">출처 · <a href="{esc(src_url)}">{label}</a></div>'
-    if src_text:
-        return f'<div class="dt-src">출처 · {src_text}</div>'
-    return ""
-
-
 def render_cards(items: list[dict]) -> str:
-    """심플 카드: 번호·카테고리 + 굵은 제목 + 한 줄 요약 + 실행 3줄.
-    긴 설명(근거·왜·기대효과·그림 카드)은 눌러서 펼치는 상세 영역으로 접는다.
-    구역 구분선은 CSS가 맡는다: .card-head/.card-line 아래 1px solid,
-    .card-steps li 마다 1px dashed, .dt-block·.dt-tags·.dt-fig 위 1px dashed."""
-    sorted_items = sorted(items, key=lambda x: x.get("id", 0), reverse=True)
+    sorted_items = sorted(items, key=lambda x: x["id"], reverse=True)
     parts = []
     for it in sorted_items:
         num = str(it["id"]).zfill(2)
-        detail_id = f"d-{it['id']}"
-        steps = it.get("shortSteps") or it.get("steps") or []
-        steps_html = "".join(
-            f"<li><i>{n}</i><span>{fmt(st)}</span></li>" for n, st in enumerate(steps[:3], 1)
-        )
+        steps_html = "".join(f"<li>{fmt(st)}</li>" for st in it.get("steps", []))
         targets_html = "".join(
-            f'<span class="tag">#{esc(tg)}</span>' for tg in it.get("targets", [])
+            f'<span class="target-tag">#{esc(tg)}</span>' for tg in it.get("targets", [])
         )
-
-        detail_parts = []
-        if it.get("why"):
-            detail_parts.append(
-                f'<div class="dt-block"><h4>왜 늘까요?</h4><p>{fmt(it.get("why"))}</p></div>'
-            )
-        if it.get("summary"):
-            detail_parts.append(
-                f'<div class="dt-block"><h4>근거 데이터</h4><p>{fmt(it.get("summary"))}</p></div>'
-            )
-        if it.get("effect"):
-            detail_parts.append(
-                f'<div class="dt-block"><h4>기대 효과</h4><p>{fmt(it.get("effect"))}</p></div>'
-            )
-        if targets_html:
-            detail_parts.append(f'<div class="dt-tags">{targets_html}</div>')
-        detail_parts.append(render_source(it))
         card_img = it.get("cardImage")
+        visual_html = ""
         if card_img:
-            detail_parts.append(
-                f'<figure class="dt-fig"><img src="{esc(card_img)}" '
-                f'alt="{esc(it.get("title", ""))} 그림 카드" loading="lazy" />'
-                f'<figcaption>#{num} 그림 카드 · 눌러서 크게 보기</figcaption></figure>'
+            visual_html = (
+                f'<div class="card-visual-bar">'
+                f'<button type="button" class="visual-toggle" data-visual="vis-{it["id"]}">🖼️ 쉬운 그림 카드로 보기</button>'
+                f'<span class="visual-hint">클릭하면 1장 요약 그림이 열려요</span>'
+                f"</div>"
+                f'<div class="card-visual-box" id="vis-{it["id"]}">'
+                f'<img src="{esc(card_img)}" alt="{esc(it["title"])} 그림 카드" loading="lazy" />'
+                f"</div>"
             )
-        detail_html = "".join(p for p in detail_parts if p)
+        src_text = esc(it.get("source", ""))
+        src_url = it.get("sourceUrl", "")
+        src_links = it.get("sourceLinks") or []
+        source_html = ""
+        if src_links:
+            inner = " · ".join(
+                f'<a href="{esc(lk.get("url", ""))}">{esc(lk.get("text", ""))}</a>'
+                for lk in src_links
+            )
+            source_html = f'<div class="source-row"><b>출처:</b> {inner}</div>'
+        elif src_text or src_url:
+            if src_url:
+                source_html = (
+                    f'<div class="source-row"><b>출처:</b> '
+                    f'<a href="{esc(src_url)}">{src_text or esc(src_url)}</a>'
+                    f"</div>"
+                )
+            else:
+                source_html = f'<div class="source-row"><b>출처:</b> <span>{src_text}</span></div>'
 
-        search_blob = " ".join(
-            [
-                it.get("title", ""),
-                it.get("short", ""),
-                it.get("summary", ""),
-                it.get("why", ""),
-                it.get("effect", ""),
-                it.get("category", ""),
-                " ".join(it.get("steps", [])),
-                " ".join(it.get("shortSteps", [])),
-                " ".join(it.get("targets", [])),
-                it.get("source", ""),
-            ]
-        )
+        search_blob = " ".join([
+            it.get("title", ""),
+            it.get("summary", ""),
+            it.get("why", ""),
+            it.get("effect", ""),
+            it.get("category", ""),
+            " ".join(it.get("steps", [])),
+            " ".join(it.get("targets", [])),
+            it.get("source", ""),
+        ])
         parts.append(
             f'<article class="card" data-cat="{esc(it.get("category", ""))}" '
             f'data-date="{esc(it.get("date", ""))}" data-search="{esc(search_blob)}">'
-            f'<div class="card-head">'
+            f'<div class="card-top"><div class="badges">'
             f'<span class="num">#{num}</span>'
             f'<span class="cat">{esc(it.get("category", ""))}</span>'
-            f'<span class="date">{esc(date_short(it.get("date", "")))}</span>'
-            f"</div>"
-            f'<h3 class="card-title">{esc(it.get("title", ""))}</h3>'
-            f'<p class="card-line">{fmt(short_line(it))}</p>'
-            f'<ol class="card-steps">{steps_html}</ol>'
-            f'<button type="button" class="card-toggle" data-detail="{detail_id}" '
-            f'aria-expanded="false" aria-controls="{detail_id}">'
-            f'<span class="ct-label">자세히 · 그림 카드</span>'
-            f'<span class="ct-chev" aria-hidden="true">⌄</span>'
-            f"</button>"
-            f'<div class="card-detail" id="{detail_id}">{detail_html}</div>'
+            f'</div><span class="date-tag">{esc(it.get("date", ""))}</span></div>'
+            f'<h2>{esc(it.get("title", ""))}</h2>'
+            f"{visual_html}"
+            f'<p class="summary">{fmt(it.get("summary", ""))}</p>'
+            f'<div class="box"><div class="box-title">💡 왜 술 소비량이 늘까요?</div>{fmt(it.get("why", ""))}</div>'
+            f'<div class="box"><div class="box-title">✅ 매장에서 바로 할 준비</div><ol class="steps">{steps_html}</ol></div>'
+            f'<div class="effect"><b>기대 효과:</b> {fmt(it.get("effect", ""))}</div>'
+            f'<div class="targets">{targets_html}</div>'
+            f"{source_html}"
             f"</article>"
         )
+    parts.append('<div class="empty" id="guideEmpty" style="display:none;">조건에 맞는 가이드가 아직 없어요.</div>')
     return "\n".join(parts)
 
 
@@ -146,21 +100,12 @@ def main():
     index_html = (ROOT / "index.html").read_text(encoding="utf-8")
     cards_html = render_cards(data.get("items", []))
     new_index, n = re.subn(
-        r"<!-- GUIDE_CARDS_START -->.*?<!-- GUIDE_CARDS_END -->",
-        lambda _m: "<!-- GUIDE_CARDS_START -->\n" + cards_html + "\n        <!-- GUIDE_CARDS_END -->",
+        r'<div class="list" id="guideList">.*?</div>\s*\n\s*<section class="new-sec"',
+        f'<div class="list" id="guideList">\n{cards_html}\n    </div>\n\n    <section class="new-sec"',
         index_html,
         count=1,
         flags=re.S,
     )
-    if n != 1:
-        # 예전 구조(#guideList ~ section.new-sec) 백업 호환
-        new_index, n = re.subn(
-            r'<div class="list" id="guideList">.*?</div>\s*\n\s*<section class="new-sec"',
-            f'<div class="list" id="guideList">\n{cards_html}\n    </div>\n\n    <section class="new-sec"',
-            index_html,
-            count=1,
-            flags=re.S,
-        )
     assert n == 1, "Could not find #guideList block"
 
     nc_path = ROOT / "namecard_joosangdon.jpg"
@@ -183,14 +128,7 @@ def main():
     deploy_data = data_raw
     deploy_app = app_js
 
-    imgs = {
-        "donglim_logo.jpg",
-        "hero_truck.jpg",
-        "liquor_wok_oneshot.jpg",
-        "franchise_tudari.jpg",
-        "franchise_gukje.jpg",
-        "franchise_gaeum.jpg",
-    }
+    imgs = {"donglim_logo.jpg", "hero_truck.jpg", "liquor_wok_oneshot.jpg"}
     for it in data.get("items", []):
         if it.get("cardImage"):
             imgs.add(it["cardImage"])
