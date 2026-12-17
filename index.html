@@ -274,9 +274,16 @@
       color: #111214;
     }
     .btn-ghost {
-      background: transparent;
-      color: var(--cream);
-      border: 1px solid var(--line);
+      /* 히어로 보조 버튼 — 어두운 배경에서도 또렷이 보이는 굵은 황금색 테두리 */
+      background: rgba(245, 183, 39, 0.1);
+      color: #fff5e2;
+      border: 3px solid var(--gold-edge);
+      box-shadow: 0 0 0 1px rgba(245, 183, 39, 0.35), 0 0 18px rgba(245, 183, 39, 0.3);
+      transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .btn-ghost:hover, .btn-ghost:active {
+      background: rgba(245, 183, 39, 0.2);
+      box-shadow: 0 0 0 1px rgba(245, 183, 39, 0.5), 0 0 22px rgba(245, 183, 39, 0.45);
     }
 
     /* Main */
