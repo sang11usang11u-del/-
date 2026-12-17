@@ -25,7 +25,7 @@
       --aqua-deep-2: #0f5a5e;
       --ink: #141a21;
       --sub: #52606d;
-      --sub-2: #8b98a5;
+      --sub-2: #66727e;
       --shadow: 0 2px 12px rgba(20, 26, 33, 0.05);
       --shadow-lg: 0 12px 34px rgba(20, 26, 33, 0.09);
       --r: 18px;
@@ -102,8 +102,8 @@
     }
     h1 .hl {
       color: var(--aqua-deep-2);
-      background: linear-gradient(transparent 66%, #d7f0f1 66%);
-      padding-bottom: 2px;
+      background: linear-gradient(to top, #cdeef0 0 9px, rgba(205, 238, 240, 0) 9px);
+      padding-bottom: 1px;
     }
     .lead { margin: 14px 0 0; font-size: 14.5px; line-height: 1.7; color: var(--sub); }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 26px; }
@@ -129,6 +129,7 @@
 
     /* 섹션 공통 */
     .sec { max-width: 1040px; margin: 0 auto; padding: 46px 18px 0; }
+    section[id], div[id="franchise"] { scroll-margin-top: 72px; }
     .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
     .sec-label { display: block; font-size: 11.5px; font-weight: 800; color: var(--aqua-deep); letter-spacing: .1em; }
     .sec-title { margin: 8px 0 0; font-size: 23px; font-weight: 800; letter-spacing: -.035em; line-height: 1.35; }
@@ -230,8 +231,11 @@
       flex: 0 0 268px; scroll-snap-align: start; background: var(--white);
       border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow);
     }
-    .liquor-img-wrap { background: var(--surface-2); }
-    .liquor-img { display: block; width: 100%; height: auto; }
+    .liquor-img-wrap {
+      background: var(--surface-2); display: flex; align-items: center; justify-content: center;
+      aspect-ratio: 4 / 5; padding: 10px;
+    }
+    .liquor-img { display: block; width: 100%; height: 100%; object-fit: contain; }
     .liquor-body { padding: 16px 16px 18px; }
     .liquor-meta { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--sub-2); }
     .liquor-new { color: var(--aqua-deep); font-weight: 800; letter-spacing: .04em; }
@@ -251,16 +255,17 @@
     .rec-grid { display: grid; gap: 16px; margin-top: 20px; }
     .rec-card {
       background: var(--white); border: 1px solid var(--line); border-radius: var(--r);
-      padding: 22px 20px; box-shadow: var(--shadow);
+      padding: 20px; box-shadow: var(--shadow); display: grid; gap: 16px;
     }
+    .rec-body { min-width: 0; }
     .rec-badge {
       display: inline-block; font-size: 11px; font-weight: 800; color: var(--aqua-deep-2);
       background: var(--aqua-soft); border-radius: 999px; padding: 5px 11px;
     }
     .rec-title { margin: 12px 0 0; font-size: 19px; font-weight: 800; letter-spacing: -.035em; line-height: 1.4; }
     .rec-sub { margin: 6px 0 0; font-size: 12.5px; color: var(--sub); line-height: 1.6; }
-    .rec-media { margin-top: 16px; background: var(--surface-2); border-radius: 14px; overflow: hidden; }
-    .rec-media img { display: block; width: 100%; max-height: 420px; object-fit: contain; cursor: zoom-in; }
+    .rec-media { background: var(--surface-2); border-radius: 14px; overflow: hidden; }
+    .rec-media img { display: block; width: 100%; max-height: 440px; object-fit: contain; cursor: zoom-in; }
     .rec-desc { margin: 14px 0 0; font-size: 13.5px; line-height: 1.75; color: var(--sub); }
     .rec-benefits { display: grid; gap: 8px; }
     .rec-benefit {
@@ -417,7 +422,7 @@
       .list { grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
       .new-sec > .inner { padding: 0 24px; }
       .liquor-card { flex: 0 0 300px; }
-      .rec-grid { grid-template-columns: 1fr 1fr; }
+      .rec-card { grid-template-columns: 360px 1fr; gap: 26px; padding: 24px; align-items: start; }
       .fr-grid { grid-template-columns: 1fr 1fr; }
       footer { padding: 44px 24px 56px; }
     }
@@ -1333,7 +1338,7 @@ window.GUIDE_DATA = {
       var plain = p.replace(/==/g, "");
       var m = plain.match(/^추천\s*업종\s*[:：]\s*(.+)$/);
       if (m) {
-        targets = m[1].split(/[·,、/]/).map(function (s) { return s.trim(); }).filter(Boolean);
+        targets = m[1].split(/[·,、]/).map(function (s) { return s.trim(); }).filter(Boolean);
       } else {
         desc = desc ? desc + " " + p : p;
       }
@@ -1429,16 +1434,17 @@ window.GUIDE_DATA = {
           ? '<div class="dt-src">참고 · <a href="' + esc(r.sourceUrl) + '">리치사와 공식 제품 안내</a></div>'
           : "";
         return '<article class="rec-card">' +
+          imgHtml +
+          '<div class="rec-body">' +
           (r.badge ? '<span class="rec-badge">' + esc(r.badge) + "</span>" : "") +
           '<h3 class="rec-title">' + esc(r.title || "") + "</h3>" +
           (r.subtitle ? '<p class="rec-sub">' + esc(shortSub(r.subtitle)) + "</p>" : "") +
-          imgHtml +
           (specsHtml ? '<div class="spec-grid">' + specsHtml + "</div>" : "") +
           (r.desc ? '<p class="rec-desc">' + esc(r.desc) + "</p>" : "") +
           benefitsHtml +
           (tgs ? '<div class="dt-tags">' + tgs + "</div>" : "") +
           srcHtml +
-          "</article>";
+          "</div></article>";
       }).join("");
     }
   }

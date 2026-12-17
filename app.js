@@ -193,7 +193,7 @@
       var plain = p.replace(/==/g, "");
       var m = plain.match(/^추천\s*업종\s*[:：]\s*(.+)$/);
       if (m) {
-        targets = m[1].split(/[·,、/]/).map(function (s) { return s.trim(); }).filter(Boolean);
+        targets = m[1].split(/[·,、]/).map(function (s) { return s.trim(); }).filter(Boolean);
       } else {
         desc = desc ? desc + " " + p : p;
       }
@@ -289,16 +289,17 @@
           ? '<div class="dt-src">참고 · <a href="' + esc(r.sourceUrl) + '">리치사와 공식 제품 안내</a></div>'
           : "";
         return '<article class="rec-card">' +
+          imgHtml +
+          '<div class="rec-body">' +
           (r.badge ? '<span class="rec-badge">' + esc(r.badge) + "</span>" : "") +
           '<h3 class="rec-title">' + esc(r.title || "") + "</h3>" +
           (r.subtitle ? '<p class="rec-sub">' + esc(shortSub(r.subtitle)) + "</p>" : "") +
-          imgHtml +
           (specsHtml ? '<div class="spec-grid">' + specsHtml + "</div>" : "") +
           (r.desc ? '<p class="rec-desc">' + esc(r.desc) + "</p>" : "") +
           benefitsHtml +
           (tgs ? '<div class="dt-tags">' + tgs + "</div>" : "") +
           srcHtml +
-          "</article>";
+          "</div></article>";
       }).join("");
     }
   }
