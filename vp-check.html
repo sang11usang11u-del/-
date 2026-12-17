@@ -11,10 +11,15 @@
 </head>
 <body>
   <div class="frame" id="wrap-m">
-    <iframe id="m" src="./?v=8" width="390" height="844" scrolling="no"></iframe>
+    <iframe id="m" width="390" height="844"></iframe>
   </div>
   <div class="frame" id="wrap-d">
-    <iframe id="d" src="./?v=8" width="1280" height="800" scrolling="no"></iframe>
+    <iframe id="d" width="1280" height="800"></iframe>
   </div>
+  <script>
+    var v = location.search || "?v=9";
+    document.getElementById("m").src = "./" + v;
+    document.getElementById("d").src = "./" + v;
+  </script>
 </body>
 </html>
