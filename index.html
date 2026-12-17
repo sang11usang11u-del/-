@@ -742,6 +742,324 @@
       cursor: pointer;
     }
 
+
+    /* ── 추천 프랜차이즈 CTA + 전용 창 ───────────────────────────── */
+    html.fr-open { overflow: hidden; }
+    .fr-cta {
+      margin-top: 30px;
+      padding: 26px 20px 24px;
+      border-radius: 22px;
+      background:
+        radial-gradient(120% 120% at 12% 0%, rgba(229, 169, 60, 0.18), transparent 58%),
+        linear-gradient(160deg, rgba(38, 30, 26, 0.96), rgba(20, 22, 27, 0.98));
+      border: 1.5px solid rgba(229, 169, 60, 0.5);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .fr-cta-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(142, 47, 60, 0.32);
+      border: 1px solid rgba(178, 66, 81, 0.6);
+      color: #f4c1c7;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .fr-cta-title {
+      margin: 13px 0 6px;
+      font-size: 21px;
+      line-height: 1.4;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+    }
+    .fr-cta-title span { color: var(--gold); }
+    .fr-cta-sub {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #cfd3dd;
+    }
+    .fr-cta-btn {
+      display: block;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 17px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 232, 190, 0.5);
+      background: linear-gradient(135deg, #f3ca74, #e5a93c 52%, #cf8a20);
+      color: #17130c;
+      font-size: 15.5px;
+      font-weight: 900;
+      line-height: 1.45;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(229, 169, 60, 0.3);
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .fr-cta-btn:active { transform: translateY(1px); box-shadow: 0 6px 16px rgba(229, 169, 60, 0.28); }
+    .fr-cta-note {
+      margin: 11px 0 0;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .fr-window {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      background:
+        radial-gradient(130% 90% at 50% 0%, rgba(229, 169, 60, 0.12), transparent 60%),
+        #0f1114;
+      color: var(--cream);
+      overscroll-behavior: contain;
+    }
+    .fr-window.open { display: block; }
+    .fr-window[hidden] { display: none; }
+    .fr-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px 24px;
+    }
+    .fr-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 -16px;
+      padding: 10px 16px;
+      background: rgba(15, 17, 20, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(8px);
+    }
+    .fr-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(229, 169, 60, 0.45);
+      background: rgba(229, 169, 60, 0.12);
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .fr-close {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .fr-hero { padding: 22px 2px 6px; }
+    .fr-kicker {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(142, 47, 60, 0.32);
+      border: 1px solid rgba(178, 66, 81, 0.6);
+      color: #f4c1c7;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .fr-hero h2 {
+      margin: 12px 0 8px;
+      font-size: 24px;
+      line-height: 1.32;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: #fff;
+    }
+    .fr-hero h2 span { color: var(--gold); }
+    .fr-lead {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: #c8cdd8;
+    }
+    .fr-tabs {
+      display: flex;
+      gap: 7px;
+      margin: 18px -16px 0;
+      padding: 0 16px 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .fr-tabs::-webkit-scrollbar { display: none; }
+    .fr-tab {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #c6cbd6;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .fr-tab.on {
+      background: linear-gradient(135deg, #f3ca74, #e5a93c);
+      border-color: rgba(255, 232, 190, 0.6);
+      color: #17130c;
+      box-shadow: 0 6px 16px rgba(229, 169, 60, 0.26);
+    }
+    .fr-count {
+      margin: 14px 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .fr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 13px;
+    }
+    .fr-card {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 16px 15px 15px;
+      border-radius: 18px;
+      border: 1px solid rgba(229, 169, 60, 0.26);
+      background: linear-gradient(168deg, rgba(31, 35, 43, 0.96), rgba(19, 21, 26, 0.98));
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+    }
+    .fr-card-head { display: flex; flex-direction: column; gap: 3px; }
+    .fr-card-name {
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+    .fr-card-corp { font-size: 11.5px; color: #8b91a0; }
+    .fr-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .fr-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+    .fr-badge.cat { background: rgba(142, 47, 60, 0.24); border-color: rgba(178, 66, 81, 0.62); color: #f3bcc3; }
+    .fr-badge.trade { background: rgba(56, 193, 114, 0.14); border-color: rgba(56, 193, 114, 0.45); color: #82e2a6; }
+    .fr-badge.zone { background: rgba(229, 169, 60, 0.15); border-color: rgba(229, 169, 60, 0.45); color: #f0c065; }
+    .fr-badge.pub { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.18); color: #c3c8d4; }
+    .fr-scale {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #b9bfcb;
+      line-height: 1.55;
+    }
+    .fr-points {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .fr-points li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #d7dbe4;
+    }
+    .fr-points li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 11px;
+    }
+    .fr-support {
+      margin-top: auto;
+      padding: 10px 11px;
+      border-radius: 11px;
+      border: 1px dashed rgba(229, 169, 60, 0.44);
+      background: rgba(229, 169, 60, 0.07);
+      font-size: 12px;
+      line-height: 1.6;
+      color: #eddfc6;
+    }
+    .fr-support b { display: block; margin-bottom: 2px; font-size: 11px; color: var(--gold); letter-spacing: 0.02em; }
+    .fr-note {
+      margin: 18px 2px 0;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11.5px;
+      line-height: 1.7;
+      color: #9aa1af;
+    }
+    .fr-callbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 4;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, rgba(15, 17, 20, 0), rgba(15, 17, 20, 0.96) 34%);
+    }
+    .fr-call {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 232, 190, 0.55);
+      background: linear-gradient(135deg, #f3ca74, #e5a93c 55%, #cf8a20);
+      color: #17130c;
+      font-size: 14.5px;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+    .fr-call b { font-weight: 900; }
+    .fr-tail { height: 86px; }
+    @media (max-width: 480px) {
+      .fr-cta { padding: 22px 16px 20px; }
+      .fr-cta-title { font-size: 19px; }
+      .fr-cta-btn { font-size: 14px; padding: 16px 14px; }
+      .fr-hero h2 { font-size: 21px; }
+      .fr-grid { grid-template-columns: 1fr; }
+    }
+
     /* 명함 다운로드 & 지인 소개 샘플 주류 혜택 섹션 */
     .namecard-sec {
       margin-top: 38px;
@@ -1058,6 +1376,14 @@
       <div class="namecard-tip">위 버튼을 누르면 카톡·문자로 명함을 바로 보낼 수 있어요. 명함 이미지를 누르면 크게 볼 수 있습니다.</div>
     </section>
 
+    <section class="fr-cta" id="franchise">
+      <span class="fr-cta-kicker">🏆 FRANCHISE MATCHING · 동림주류 거래 데이터</span>
+      <h2 class="fr-cta-title">업종별로 검증된 프랜차이즈,<br /><span>상무가 직접 골랐습니다</span></h2>
+      <p class="fr-cta-sub">업종별 검증 브랜드 · 창업 &amp; 업종변경 매칭</p>
+      <a class="fr-cta-btn" id="frOpenBtn" href="#franchise">🏆 동림주류 주상돈 상무가 거래·검증한 추천 프랜차이즈 보기</a>
+      <p class="fr-cta-note">누르면 업종별 추천 브랜드 창이 바로 열립니다</p>
+    </section>
+
     <footer>
       <b>주류해결사 동림주류 · 주상돈 상무</b> (010-4554-4145)<br />
       검증된 국내 기사·데이터 기반 주류 매출 실전 가이드
@@ -1079,6 +1405,41 @@
         <a id="kakaoOpenExternalBtn" href="https://sang11usang11u-del.github.io/-liquor-guide/" style="display:block;text-decoration:none;padding:12px 14px;border-radius:11px;border:none;background:linear-gradient(135deg,#e5a93c,#d48920);color:#111214;font-weight:900;font-size:14px;cursor:pointer;">🌐 외부 브라우저로 열어 바로 공유</a>
         <button type="button" id="kakaoShareCloseBtn" style="padding:10px 14px;border-radius:11px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:#d8dce5;font-weight:700;font-size:13px;cursor:pointer;">닫기</button>
       </div>
+    </div>
+  </div>
+
+  <div class="fr-window" id="frWindow" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="frTitle">
+    <div class="fr-shell">
+      <div class="fr-topbar">
+        <button type="button" class="fr-back" id="frBackBtn">← 가이드로 돌아가기</button>
+        <button type="button" class="fr-close" id="frCloseBtn" aria-label="닫기">✕</button>
+      </div>
+
+      <header class="fr-hero">
+        <span class="fr-kicker">VERIFIED FRANCHISE · 동림주류 거래처 기반</span>
+        <h2 id="frTitle">동림주류 주상돈 상무<br /><span>검증 · 추천 프랜차이즈</span></h2>
+        <p class="fr-lead">실제 주류 거래 데이터와 현장 영업으로 검증된 업종별 추천 브랜드입니다. 신규 창업·업종 변경·프랜차이즈 매칭 상담 가능합니다.</p>
+      </header>
+
+      <div class="fr-tabs" id="frTabs" role="tablist" aria-label="업종 필터">
+        <button type="button" class="fr-tab on" role="tab" aria-selected="true" data-cat="전체">전체</button>
+        <button type="button" class="fr-tab" role="tab" aria-selected="false" data-cat="주점·꼬치·호프">주점·꼬치·호프</button>
+        <button type="button" class="fr-tab" role="tab" aria-selected="false" data-cat="치킨·맥주">치킨·맥주</button>
+        <button type="button" class="fr-tab" role="tab" aria-selected="false" data-cat="고기·한식">고기·한식</button>
+        <button type="button" class="fr-tab" role="tab" aria-selected="false" data-cat="일식·뷔페·기타">일식·뷔페·기타</button>
+      </div>
+
+      <div class="fr-count" id="frCount"></div>
+      <div class="fr-grid" id="frGrid"></div>
+
+      <p class="fr-note">
+        거래 지점 수는 <b>2026-12-17 동림주류 거래처리스트(695곳)</b> 기준입니다. 가맹점 수·평균 매출·폐점률은 정보공개서 공시 기준이며, 실제 창업 조건은 본사 최신 공고와 상권에 따라 달라지므로 상담 때 다시 확인해 드립니다.
+      </p>
+      <div class="fr-tail"></div>
+    </div>
+
+    <div class="fr-callbar">
+      <a class="fr-call" href="tel:01045544145">📞 주상돈 상무 상담 <b>010-4554-4145</b></a>
     </div>
   </div>
 
@@ -1745,6 +2106,327 @@ window.GUIDE_DATA = {
 })();
 
 </script>
+  <script>
+  /* 추천 프랜차이즈 전용 창 */
+  (function () {
+    var FR_BRANDS = [
+      {
+        name: "투다리", corp: "(주)이원", cat: "주점·꼬치·호프",
+        badges: [["trade", "동림주류 거래 95개 지점"], ["zone", "창원·김해지사 상담"]],
+        scale: "전국 1,292개 가맹점 · 월평균 1,431만 원 · 폐점률 6.7% (공시)",
+        points: [
+          "동네·주거 상권에서 1~2명이 오래 운영하는 장수 모델",
+          "생맥주·병맥주 회전이 매출 중심 — 소형 매장 발주 최적화가 관건",
+          "동림주류 거래 95개 지점으로 품목·발주 주기가 가장 잘 쌓인 브랜드"
+        ],
+        support: "95개 지점 거래 데이터 기반 품목·재고 매칭 / 창원·김해지사 가맹 상담 연결"
+      },
+      {
+        name: "역전할머니맥주1982", corp: "(주)역전에프앤씨", cat: "주점·꼬치·호프",
+        badges: [["pub", "정보공개서 공시 검증"]],
+        scale: "전국 968개 가맹점 · 월평균 3,585만 원 · 폐점률 1.9% (공시)",
+        points: [
+          "폐점률 1.9%로 호프 업종 최상위권 안정성",
+          "살얼음·과일 생맥주가 대표 메뉴 — 생맥주 라인 회전이 매출을 만듦",
+          "2026년 3분기 가맹점 점당 일평균 매출 전년 대비 8.3% 상승 (보도)"
+        ],
+        support: "생맥주·병맥주 대량 회전 매장에 맞춘 라인업과 정기 배송 상담"
+      },
+      {
+        name: "금별맥주", corp: "(주)금별맥주", cat: "주점·꼬치·호프",
+        badges: [["pub", "정보공개서 공시 검증"]],
+        scale: "전국 207개 가맹점 · 월평균 4,218만 원 (공시)",
+        points: [
+          "월평균 4,218만 원의 고매출 요리주점 모델",
+          "2030 핵심 상권에서 강한 브랜드",
+          "안주 단가가 높아 주류 객단가도 함께 올라가는 구조"
+        ],
+        support: "요리주점 안주 구성에 맞춘 주류 페어링 제안"
+      },
+      {
+        name: "크라운호프보리장인", corp: "피에스피에프앤디(주)", cat: "주점·꼬치·호프",
+        badges: [["pub", "정보공개서 공시 검증"], ["zone", "부산 평균 매출 검증"]],
+        scale: "전국 430개 가맹점 · 부산 평균 연매출 3억 590만 원 (공시)",
+        points: [
+          "부산에서 매출이 확인된 호프 브랜드",
+          "초기 본사 부담금 6,470만 원대 (공시)",
+          "기존 호프·음식점 인테리어를 살린 업종 변경에 적합"
+        ],
+        support: "기존 매장 설비를 살린 소자본 업종 변경 매칭"
+      },
+      {
+        name: "생활맥주", corp: "(주)데일리비어", cat: "주점·꼬치·호프",
+        badges: [["pub", "정보공개서 공시 검증"]],
+        scale: "전국 210개 가맹점 · 월평균 2,371만 원 (공시)",
+        points: [
+          "수제맥주 + 치킨 조합의 마진 구조",
+          "오피스·역세권 퇴근 수요에 강한 상권형 매장",
+          "수제·수입 맥주 라인업이 넓어 발주 품목이 다양한 편"
+        ],
+        support: "수제·세계맥주·생맥주 통합 공급 상담"
+      },
+      {
+        name: "김복남맥주", corp: "(주)김복남맥주", cat: "주점·꼬치·호프",
+        badges: [["pub", "정보공개서 공시 검증"], ["zone", "소자본 업종변경"]],
+        scale: "전국 239개 가맹점 · 창업비용 5,095만 원대 (공시)",
+        points: [
+          "5천만 원대 낮은 초기 부담금",
+          "10평대 소형 평수 업종 변경에 인기",
+          "소형 매장은 발주 단위를 작게 나눠 회전을 관리하는 편이 유리"
+        ],
+        support: "소형 매장 발주 단위 설계와 정기 배송 상담"
+      },
+      {
+        name: "간빠맥주", corp: "수제맥주 전문", cat: "주점·꼬치·호프",
+        badges: [["trade", "동림주류 거래 2개 지점"], ["zone", "최근 거래 2026-12-17"]],
+        scale: "창원 상남 형제점 · 부산 서면 형제점과 거래 중",
+        points: [
+          "수제맥주·생맥주 중심 업태라 주류 발주 비중이 높음",
+          "상남·서면 유동 상권 매장과 직접 거래 중",
+          "수입·수제 맥주 라인 교체가 잦아 품목 매칭이 중요"
+        ],
+        support: "수제·수입 맥주 라인업 교체 상담"
+      },
+      {
+        name: "BHC 치킨·비어", corp: "(주)비에이치씨", cat: "치킨·맥주",
+        badges: [["trade", "동림주류 거래 5개 지점"]],
+        scale: "블루밍점 · 장유삼문점 · 진해석동점 · 진해중앙점 · 진영점 거래 중",
+        points: [
+          "치킨과 생맥주를 함께 파는 홀 병행 매장이 많음",
+          "BHC Beer 형태는 생맥주 라인 상담 수요가 큰 편",
+          "홀·배달 비중에 맞춘 병·생맥주 구성을 잡아야 함"
+        ],
+        support: "치킨 홀 매장 생맥주 설비부터 병맥주 정기 배송까지 한 번에"
+      },
+      {
+        name: "굽네치킨", corp: "굽네", cat: "치킨·맥주",
+        badges: [["trade", "동림주류 거래 1개 지점"]],
+        scale: "문화점 거래 중",
+        points: [
+          "오븐구이 치킨 중심으로 홀·배달 병행",
+          "맥주·하이볼 부가 주문을 붙이기 좋은 메뉴 구성",
+          "지점 단위 소량 발주로 시작 가능"
+        ],
+        support: "1개 지점 거래 중 — 인근 지점 확장 상담 가능"
+      },
+      {
+        name: "자담치킨", corp: "(주)웰빙푸드", cat: "치킨·맥주",
+        badges: [["pub", "정보공개서 공시 검증"]],
+        scale: "전국 708개 가맹점 · 월평균 3,027만 원 (공시)",
+        points: [
+          "동물복지 치킨 프리미엄 포지션",
+          "배달과 홀을 함께 가져가는 구조",
+          "치킨·맥주 홀 병행 시 생맥주 설비 상담이 함께 필요"
+        ],
+        support: "치킨·맥주 홀 병행 매장 생맥주 설비와 주류 공급 원스톱"
+      },
+      {
+        name: "호식이두마리치킨", corp: "호식이두마리", cat: "치킨·맥주",
+        badges: [["trade", "동림주류 거래 1개 지점"]],
+        scale: "용원점 거래 중",
+        points: [
+          "영남권 인지도가 높은 두마리 치킨 브랜드",
+          "배달 중심에 홀을 병행하는 매장 구성",
+          "지점 단위 소량 발주로 시작 가능"
+        ],
+        support: "1개 지점 거래 중 — 매장 단위 발주 상담"
+      },
+      {
+        name: "명륜진사갈비", corp: "(주)명륜당", cat: "고기·한식",
+        badges: [["pub", "정보공개서 공시 검증"]],
+        scale: "전국 532개 가맹점 · 월평균 6,083만 원 · 연평균 7.3억 원 (공시)",
+        points: [
+          "연매출 7억 원대 대형 매장 모델",
+          "가족·단체 회식 비중이 높아 주류 동반 수요가 큼",
+          "132㎡(40평) 이상 대형 평수가 필요"
+        ],
+        support: "대형 매장 대량 발주와 정기 배송 상담"
+      },
+      {
+        name: "하남돼지집", corp: "(주)하남에프앤비", cat: "고기·한식",
+        badges: [["pub", "정보공개서 공시 검증"]],
+        scale: "전국 118개 가맹점 · 월평균 4,917만 원 (공시)",
+        points: [
+          "월평균 4,917만 원의 고단가 삼겹살 매장",
+          "소주·맥주 테이블 회전이 빠른 편",
+          "상권 선택에 따라 매출 편차가 큰 업태"
+        ],
+        support: "고기집 소주·맥주 회전에 맞춘 품목 구성 상담"
+      },
+      {
+        name: "가장맛있는족발", corp: "(주)가장맛있는족발", cat: "고기·한식",
+        badges: [["pub", "정보공개서 공시 검증"], ["zone", "폐점률 3.9%"]],
+        scale: "전국 373개 가맹점 · 월평균 5,250만 원 · 폐점률 3.9% (공시)",
+        points: [
+          "월매출 5,250만 원에 폐점률 3.9%의 안정형",
+          "홀·배달·주류를 함께 가져가는 구조",
+          "족발 안주에 막걸리·소주 동반 주문이 붙음"
+        ],
+        support: "족발 안주 페어링에 맞춘 막걸리·소주 라인 제안"
+      },
+      {
+        name: "두찜", corp: "(주)기영에프앤비", cat: "고기·한식",
+        badges: [["trade", "동림주류 거래 1개 지점"], ["pub", "정보공개서 공시 검증"]],
+        scale: "전국 627개 가맹점 · 창업비용 3,691만 원대 · 월평균 4,083만 원 (공시) / 부산범일점 거래 중",
+        points: [
+          "창업비용 3,691만 원대 대비 월매출 4,083만 원 (공시)",
+          "33㎡(10평) 소형 매장 기준으로 진입 부담이 낮음",
+          "소형 상가 업종 변경에 적합한 구조"
+        ],
+        support: "소형 매장 업종 변경 매칭과 주류·음료 패키지 상담"
+      },
+      {
+        name: "쿠우쿠우", corp: "초밥 뷔페", cat: "일식·뷔페·기타",
+        badges: [["trade", "동림주류 거래 1개 지점"]],
+        scale: "창원점 거래 중",
+        points: [
+          "뷔페형 매장은 테이블 체류가 길어 음료·주류 동반 주문이 꾸준함",
+          "가족·단체 손님 비중이 높아 병 단위 발주 상담이 유효",
+          "뷔페 동선에 맞춘 음료·주류 배치가 중요"
+        ],
+        support: "뷔페 매장 병 단위 발주와 정기 배송 상담"
+      },
+      {
+        name: "두끼", corp: "떡볶이 뷔페", cat: "일식·뷔페·기타",
+        badges: [["trade", "동림주류 거래 1개 지점"]],
+        scale: "창원유니시티점 거래 중",
+        points: [
+          "학생·가족 손님 중심의 떡볶이 뷔페",
+          "셀프 바 형태라 음료·주류 동선을 따로 두는 구성이 유효",
+          "지점 단위 소량 발주로 시작 가능"
+        ],
+        support: "뷔페 매장 음료·주류 동선 상담과 소량 발주"
+      },
+      {
+        name: "컴포즈커피", corp: "(주)컴포즈커피", cat: "일식·뷔페·기타",
+        badges: [["pub", "정보공개서 공시 검증"], ["zone", "부산 본사"]],
+        scale: "전국 2,649개 가맹점 · 월평균 2,266만 원 · 폐점률 1.2% (공시)",
+        points: [
+          "부산에 본사를 둔 영남 최다 가맹점 카페 브랜드",
+          "폐점률 1.2%로 안정형",
+          "주점·식당에서 카페로 업종을 바꿀 때 비교 대상"
+        ],
+        support: "업종 전환 검토 매장의 조건 비교 상담"
+      }
+    ];
+
+    var win = document.getElementById("frWindow");
+    var grid = document.getElementById("frGrid");
+    var countEl = document.getElementById("frCount");
+    var tabs = document.getElementById("frTabs");
+    var openBtn = document.getElementById("frOpenBtn");
+    var curCat = "전체";
+    var loadHash = false;
+    var lastFocus = null;
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+      });
+    }
+
+    function cardHTML(b) {
+      var badges = '<span class="fr-badge cat">' + esc(b.cat) + "</span>";
+      for (var i = 0; i < b.badges.length; i++) {
+        badges += '<span class="fr-badge ' + b.badges[i][0] + '">' + esc(b.badges[i][1]) + "</span>";
+      }
+      var pts = "";
+      for (var j = 0; j < b.points.length; j++) pts += "<li>" + esc(b.points[j]) + "</li>";
+      return '<article class="fr-card">' +
+        '<div class="fr-card-head"><div class="fr-card-name">' + esc(b.name) + "</div>" +
+        '<div class="fr-card-corp">' + esc(b.corp) + "</div></div>" +
+        '<div class="fr-badges">' + badges + "</div>" +
+        '<div class="fr-scale">' + esc(b.scale) + "</div>" +
+        '<ul class="fr-points">' + pts + "</ul>" +
+        '<div class="fr-support"><b>동림주류 지원</b>' + esc(b.support) + "</div>" +
+        "</article>";
+    }
+
+    function render() {
+      var list = [];
+      for (var i = 0; i < FR_BRANDS.length; i++) {
+        if (curCat === "전체" || FR_BRANDS[i].cat === curCat) list.push(FR_BRANDS[i]);
+      }
+      var html = "";
+      for (var k = 0; k < list.length; k++) html += cardHTML(list[k]);
+      grid.innerHTML = html;
+      countEl.textContent = (curCat === "전체" ? "전체 " : curCat + " ") + list.length + "개 브랜드";
+      var btns = tabs.querySelectorAll(".fr-tab");
+      for (var t = 0; t < btns.length; t++) {
+        var on = btns[t].getAttribute("data-cat") === curCat;
+        btns[t].classList.toggle("on", on);
+        btns[t].setAttribute("aria-selected", on ? "true" : "false");
+      }
+    }
+
+    function openWindow() {
+      if (win.classList.contains("open")) return;
+      lastFocus = document.activeElement;
+      win.hidden = false;
+      win.classList.add("open");
+      win.setAttribute("aria-hidden", "false");
+      document.documentElement.classList.add("fr-open");
+      win.scrollTop = 0;
+      var c = document.getElementById("frCloseBtn");
+      if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) { c.focus(); } }
+    }
+
+    function hideWindow() {
+      if (!win.classList.contains("open")) return;
+      win.classList.remove("open");
+      win.hidden = true;
+      win.setAttribute("aria-hidden", "true");
+      document.documentElement.classList.remove("fr-open");
+      if (lastFocus && lastFocus.focus) {
+        try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+      }
+    }
+
+    function requestClose() {
+      if (loadHash) {
+        loadHash = false;
+        try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+        hideWindow();
+        return;
+      }
+      hideWindow();
+      if (location.hash === "#franchise") {
+        try { history.back(); } catch (e) {
+          try { history.replaceState(null, "", location.pathname + location.search); } catch (e2) {}
+        }
+      }
+    }
+
+    function syncFromHash() {
+      if (location.hash === "#franchise") openWindow();
+      else hideWindow();
+    }
+
+    tabs.addEventListener("click", function (e) {
+      var b = e.target.closest(".fr-tab");
+      if (!b) return;
+      curCat = b.getAttribute("data-cat");
+      render();
+      win.scrollTop = 0;
+    });
+
+    document.getElementById("frCloseBtn").addEventListener("click", requestClose);
+    document.getElementById("frBackBtn").addEventListener("click", requestClose);
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && win.classList.contains("open")) requestClose();
+    });
+
+    window.addEventListener("hashchange", syncFromHash);
+
+    render();
+
+    if (location.hash === "#franchise") {
+      loadHash = true;
+      openWindow();
+    }
+  })();
+  </script>
   <script>
     window.addEventListener("scroll", function () {
       var h = document.documentElement;
