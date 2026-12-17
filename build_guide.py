@@ -60,7 +60,9 @@ def render_source(it: dict) -> str:
 
 def render_cards(items: list[dict]) -> str:
     """심플 카드: 번호·카테고리 + 굵은 제목 + 한 줄 요약 + 실행 3줄.
-    긴 설명(근거·왜·기대효과·그림 카드)은 눌러서 펼치는 상세 영역으로 접는다."""
+    긴 설명(근거·왜·기대효과·그림 카드)은 눌러서 펼치는 상세 영역으로 접는다.
+    구역 구분선은 CSS가 맡는다: .card-head/.card-line 아래 1px solid,
+    .card-steps li 마다 1px dashed, .dt-block·.dt-tags·.dt-fig 위 1px dashed."""
     sorted_items = sorted(items, key=lambda x: x.get("id", 0), reverse=True)
     parts = []
     for it in sorted_items:
@@ -132,7 +134,6 @@ def render_cards(items: list[dict]) -> str:
             f'<div class="card-detail" id="{detail_id}">{detail_html}</div>'
             f"</article>"
         )
-    parts.append('<div class="empty" id="guideEmpty" style="display:none;">조건에 맞는 가이드가 아직 없어요.</div>')
     return "\n".join(parts)
 
 
