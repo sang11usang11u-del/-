@@ -116,17 +116,6 @@
   var imgModalClose = document.getElementById("imgModalClose");
 
   document.getElementById("guideList").addEventListener("click", function (e) {
-    var btn = e.target.closest(".visual-toggle");
-    if (btn) {
-      var id = btn.getAttribute("data-visual");
-      var box = document.getElementById(id);
-      if (box) {
-        var isOpen = box.classList.toggle("open");
-        btn.classList.toggle("open", isOpen);
-        btn.textContent = isOpen ? "🖼️ 그림 카드 접기" : "🖼️ 쉬운 그림 카드로 보기";
-      }
-      return;
-    }
     var img = e.target.closest(".card-visual-box img");
     if (img && imgModal && imgModalSrc) {
       imgModalSrc.src = img.src;
@@ -309,6 +298,10 @@
 
   var namecardPreview = document.getElementById("namecardPreview");
   var namecardImg = document.getElementById("namecardImg");
+  // 명함 이미지는 HTML에 인라인된 최신본을 우선 쓴다(파일 URL 캐시로 옛 명함이 보이는 일 방지).
+  if (namecardImg && window.NAMECARD_DATA_URL && window.NAMECARD_DATA_URL.indexOf("data:") === 0) {
+    namecardImg.src = window.NAMECARD_DATA_URL;
+  }
   if (namecardPreview && namecardImg) {
     namecardPreview.addEventListener("click", function () {
       var modal = document.getElementById("imgModal");
