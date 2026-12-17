@@ -935,19 +935,82 @@
     }
     .fr-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 13px;
     }
     .fr-card {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      padding: 16px 15px 15px;
+      gap: 0;
+      padding: 0;
       border-radius: 18px;
       border: 1px solid rgba(229, 169, 60, 0.26);
       background: linear-gradient(168deg, rgba(31, 35, 43, 0.96), rgba(19, 21, 26, 0.98));
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+      overflow: hidden;
     }
+    .fr-card-media {
+      position: relative;
+      display: block;
+      background: #0b0d10;
+      border-bottom: 1px solid rgba(229, 169, 60, 0.24);
+    }
+    .fr-card-media img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center;
+    }
+    .fr-card-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 12px 7px;
+      background: linear-gradient(180deg, rgba(8, 9, 12, 0), rgba(8, 9, 12, 0.86));
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #e6e2d8;
+      letter-spacing: -0.01em;
+    }
+    .fr-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1 1 auto;
+      padding: 14px 15px 15px;
+    }
+    .fr-cost {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(142, 47, 60, 0.16);
+      border: 1px solid rgba(178, 66, 81, 0.42);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.6;
+      color: #f0d5d8;
+    }
+    .fr-src {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 8px;
+      margin-top: 2px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+    .fr-src-label { font-weight: 800; color: #9aa1af; }
+    .fr-src a {
+      color: var(--gold);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-all;
+    }
+    .fr-src-note { color: #7d8493; font-size: 10.5px; }
     .fr-card-head { display: flex; flex-direction: column; gap: 3px; }
     .fr-card-name {
       font-size: 17px;
@@ -1424,19 +1487,13 @@
         <p class="fr-lead">실제 주류 거래 데이터와 현장 영업으로 검증된 업종별 추천 브랜드입니다. 신규 창업·업종 변경·프랜차이즈 매칭 상담 가능합니다.</p>
       </header>
 
-      <div class="fr-tabs" id="frTabs" role="tablist" aria-label="업종 필터">
-        <button type="button" class="fr-tab on" role="tab" aria-selected="true" data-cat="전체">전체</button>
-        <button type="button" class="fr-tab" role="tab" aria-selected="false" data-cat="주점·꼬치·호프">주점·꼬치·호프</button>
-        <button type="button" class="fr-tab" role="tab" aria-selected="false" data-cat="치킨·맥주">치킨·맥주</button>
-        <button type="button" class="fr-tab" role="tab" aria-selected="false" data-cat="고기·한식">고기·한식</button>
-        <button type="button" class="fr-tab" role="tab" aria-selected="false" data-cat="일식·뷔페·기타">일식·뷔페·기타</button>
-      </div>
+      <div class="fr-tabs" id="frTabs" role="tablist" aria-label="업종 필터"></div>
 
       <div class="fr-count" id="frCount"></div>
       <div class="fr-grid" id="frGrid"></div>
 
       <p class="fr-note">
-        거래 지점 수는 <b>2026-12-17 동림주류 거래처리스트(695곳)</b> 기준입니다. 가맹점 수·평균 매출·폐점률은 정보공개서 공시 기준이며, 실제 창업 조건은 본사 최신 공고와 상권에 따라 달라지므로 상담 때 다시 확인해 드립니다.
+        브랜드 소개와 창업 조건은 <b>2026-12-17 각 브랜드 공식 홈페이지</b>와 정보공개서 공시를 직접 확인해 정리했습니다(사진도 본사 홈페이지 메인 이미지). 거래 지점 수는 <b>동림주류 거래처리스트(695곳)</b> 기준이며, 실제 창업 비용은 본사 최신 공고와 매장 실측·상권에 따라 달라지므로 상담 때 다시 확인해 드립니다.
       </p>
       <div class="fr-tail"></div>
     </div>
@@ -2114,202 +2171,42 @@ window.GUIDE_DATA = {
   (function () {
     var FR_BRANDS = [
       {
-        name: "투다리", corp: "(주)이원", cat: "주점·꼬치·호프",
-        badges: [["trade", "동림주류 거래 95개 지점"], ["zone", "창원·김해지사 상담"]],
-        scale: "전국 1,292개 가맹점 · 월평균 1,431만 원 · 폐점률 6.7% (공시)",
+        name: "투다리", corp: "(주)이원 · 1987년부터 40여 년", cat: "주점·꼬치·호프",
+        img: "franchise_tudari.jpg",
+        imgAlt: "투다리 매장 외부 전경 (투다리 공식 홈페이지)",
+        imgCap: "본사 홈페이지 신형 매장 전경 · 투다리 장유점",
+        badges: [["trade", "동림주류 거래 95개 지점"], ["zone", "창원·김해지사 가맹 상담"]],
+        scale: "대한민국 대표 꼬치·주점 프랜차이즈 · 전국 1,700여 개 가맹점 오픈 (본사 홈페이지 안내)",
         points: [
-          "동네·주거 상권에서 1~2명이 오래 운영하는 장수 모델",
-          "생맥주·병맥주 회전이 매출 중심 — 소형 매장 발주 최적화가 관건",
-          "동림주류 거래 95개 지점으로 품목·발주 주기가 가장 잘 쌓인 브랜드"
+          "전국 5개 통합물류센터에서 365일 신선 식자재 공급 — 발주·재고 흐름이 안정적",
+          "본사 인테리어팀을 직영으로 운영 — 새 매장 컨셉이 본사 기준대로 유지됨",
+          "맛을 감이 아니라 계량화된 레시피로 내는 구조라 음식점 경험이 없어도 창업 가능",
+          "주류를 함께 취급해 객단가가 높은 편 — 본사 안내 기준 원가율 40% 내외",
+          "가맹 계약 후 현장교육 5일 + 본사교육 2박 3일을 마치고 오픈"
         ],
-        support: "95개 지점 거래 데이터 기반 품목·재고 매칭 / 창원·김해지사 가맹 상담 연결"
+        cost: "개점 비용(본사 창업안내 기준) — 가맹비 300만 · 교육비 150~300만 · 시설비 15평 기준 6,350만 · 로열티 월 10만 · 보증금 100만 (단위 만 원, 매장 실측 후 확정)",
+        support: "거래 95개 지점의 품목·발주 데이터를 그대로 살린 주류 구성 / 창원·김해지사에서 가맹 상담 직접 연결",
+        srcText: "https://tudari.co.kr/",
+        srcNote: "tudari.co.kr"
       },
       {
-        name: "역전할머니맥주1982", corp: "(주)역전에프앤씨", cat: "주점·꼬치·호프",
-        badges: [["pub", "정보공개서 공시 검증"]],
-        scale: "전국 968개 가맹점 · 월평균 3,585만 원 · 폐점률 1.9% (공시)",
+        name: "국제통닭", corp: "(주)국제에프씨 · 부평본점 2015년 시작", cat: "치킨·맥주",
+        img: "franchise_gukje.jpg",
+        imgAlt: "국제통닭 메인 비주얼 (국제통닭 공식 홈페이지)",
+        imgCap: "본사 홈페이지 메인 비주얼 · 국제시장 통닭거리",
+        badges: [["pub", "40년 국제시장 통닭거리"], ["zone", "최소 15평 소자본"]],
+        scale: "40년 전통 국제시장 통닭거리의 가마솥 치킨 · 본사 부산 사상구 (학장로248번길 86)",
         points: [
-          "폐점률 1.9%로 호프 업종 최상위권 안정성",
-          "살얼음·과일 생맥주가 대표 메뉴 — 생맥주 라인 회전이 매출을 만듦",
-          "2026년 3분기 가맹점 점당 일평균 매출 전년 대비 8.3% 상승 (보도)"
+          "2015년 부평본점을 시작으로 전국으로 넓어진 브랜드 — 시장 통닭의 가마솥 튀김 방식",
+          "오리지널 홀 버전과 레트로 야시장·야장 버전, 두 가지 매장 모델 중 상권에 맞게 선택",
+          "최소 15평부터 시작 — 점주가 직접 시공·자재 구매 가능, 업종 변경 때 기존 인테리어와 자재 활용",
+          "골뱅이무침·곱도리탕·국물닭발 등 세트 메뉴 구성으로 주류 매출을 함께 올리는 구조",
+          "국내산 신선육을 주 3회 공급하고 염지 없이 가마솥에서 조리"
         ],
-        support: "생맥주·병맥주 대량 회전 매장에 맞춘 라인업과 정기 배송 상담"
-      },
-      {
-        name: "금별맥주", corp: "(주)금별맥주", cat: "주점·꼬치·호프",
-        badges: [["pub", "정보공개서 공시 검증"]],
-        scale: "전국 207개 가맹점 · 월평균 4,218만 원 (공시)",
-        points: [
-          "월평균 4,218만 원의 고매출 요리주점 모델",
-          "2030 핵심 상권에서 강한 브랜드",
-          "안주 단가가 높아 주류 객단가도 함께 올라가는 구조"
-        ],
-        support: "요리주점 안주 구성에 맞춘 주류 페어링 제안"
-      },
-      {
-        name: "크라운호프보리장인", corp: "피에스피에프앤디(주)", cat: "주점·꼬치·호프",
-        badges: [["pub", "정보공개서 공시 검증"], ["zone", "부산 평균 매출 검증"]],
-        scale: "전국 430개 가맹점 · 부산 평균 연매출 3억 590만 원 (공시)",
-        points: [
-          "부산에서 매출이 확인된 호프 브랜드",
-          "초기 본사 부담금 6,470만 원대 (공시)",
-          "기존 호프·음식점 인테리어를 살린 업종 변경에 적합"
-        ],
-        support: "기존 매장 설비를 살린 소자본 업종 변경 매칭"
-      },
-      {
-        name: "생활맥주", corp: "(주)데일리비어", cat: "주점·꼬치·호프",
-        badges: [["pub", "정보공개서 공시 검증"]],
-        scale: "전국 210개 가맹점 · 월평균 2,371만 원 (공시)",
-        points: [
-          "수제맥주 + 치킨 조합의 마진 구조",
-          "오피스·역세권 퇴근 수요에 강한 상권형 매장",
-          "수제·수입 맥주 라인업이 넓어 발주 품목이 다양한 편"
-        ],
-        support: "수제·세계맥주·생맥주 통합 공급 상담"
-      },
-      {
-        name: "김복남맥주", corp: "(주)김복남맥주", cat: "주점·꼬치·호프",
-        badges: [["pub", "정보공개서 공시 검증"], ["zone", "소자본 업종변경"]],
-        scale: "전국 239개 가맹점 · 창업비용 5,095만 원대 (공시)",
-        points: [
-          "5천만 원대 낮은 초기 부담금",
-          "10평대 소형 평수 업종 변경에 인기",
-          "소형 매장은 발주 단위를 작게 나눠 회전을 관리하는 편이 유리"
-        ],
-        support: "소형 매장 발주 단위 설계와 정기 배송 상담"
-      },
-      {
-        name: "간빠맥주", corp: "수제맥주 전문", cat: "주점·꼬치·호프",
-        badges: [["trade", "동림주류 거래 2개 지점"], ["zone", "최근 거래 2026-12-17"]],
-        scale: "창원 상남 형제점 · 부산 서면 형제점과 거래 중",
-        points: [
-          "수제맥주·생맥주 중심 업태라 주류 발주 비중이 높음",
-          "상남·서면 유동 상권 매장과 직접 거래 중",
-          "수입·수제 맥주 라인 교체가 잦아 품목 매칭이 중요"
-        ],
-        support: "수제·수입 맥주 라인업 교체 상담"
-      },
-      {
-        name: "BHC 치킨·비어", corp: "(주)비에이치씨", cat: "치킨·맥주",
-        badges: [["trade", "동림주류 거래 5개 지점"]],
-        scale: "블루밍점 · 장유삼문점 · 진해석동점 · 진해중앙점 · 진영점 거래 중",
-        points: [
-          "치킨과 생맥주를 함께 파는 홀 병행 매장이 많음",
-          "BHC Beer 형태는 생맥주 라인 상담 수요가 큰 편",
-          "홀·배달 비중에 맞춘 병·생맥주 구성을 잡아야 함"
-        ],
-        support: "치킨 홀 매장 생맥주 설비부터 병맥주 정기 배송까지 한 번에"
-      },
-      {
-        name: "굽네치킨", corp: "치킨 프랜차이즈", cat: "치킨·맥주",
-        badges: [["trade", "동림주류 거래 1개 지점"]],
-        scale: "문화점 거래 중",
-        points: [
-          "오븐구이 치킨 중심으로 홀·배달 병행",
-          "맥주·하이볼 부가 주문을 붙이기 좋은 메뉴 구성",
-          "지점 단위 소량 발주로 시작 가능"
-        ],
-        support: "1개 지점 거래 중 — 인근 지점 확장 상담 가능"
-      },
-      {
-        name: "자담치킨", corp: "(주)웰빙푸드", cat: "치킨·맥주",
-        badges: [["pub", "정보공개서 공시 검증"]],
-        scale: "전국 708개 가맹점 · 월평균 3,027만 원 (공시)",
-        points: [
-          "동물복지 치킨 프리미엄 포지션",
-          "배달과 홀을 함께 가져가는 구조",
-          "치킨·맥주 홀 병행 시 생맥주 설비 상담이 함께 필요"
-        ],
-        support: "치킨·맥주 홀 병행 매장 생맥주 설비와 주류 공급 원스톱"
-      },
-      {
-        name: "호식이두마리치킨", corp: "치킨 프랜차이즈", cat: "치킨·맥주",
-        badges: [["trade", "동림주류 거래 1개 지점"]],
-        scale: "용원점 거래 중",
-        points: [
-          "영남권 인지도가 높은 두마리 치킨 브랜드",
-          "배달 중심에 홀을 병행하는 매장 구성",
-          "지점 단위 소량 발주로 시작 가능"
-        ],
-        support: "1개 지점 거래 중 — 매장 단위 발주 상담"
-      },
-      {
-        name: "명륜진사갈비", corp: "(주)명륜당", cat: "고기·한식",
-        badges: [["pub", "정보공개서 공시 검증"]],
-        scale: "전국 532개 가맹점 · 월평균 6,083만 원 · 연평균 7.3억 원 (공시)",
-        points: [
-          "연매출 7억 원대 대형 매장 모델",
-          "가족·단체 회식 비중이 높아 주류 동반 수요가 큼",
-          "132㎡(40평) 이상 대형 평수가 필요"
-        ],
-        support: "대형 매장 대량 발주와 정기 배송 상담"
-      },
-      {
-        name: "하남돼지집", corp: "(주)하남에프앤비", cat: "고기·한식",
-        badges: [["pub", "정보공개서 공시 검증"]],
-        scale: "전국 118개 가맹점 · 월평균 4,917만 원 (공시)",
-        points: [
-          "월평균 4,917만 원의 고단가 삼겹살 매장",
-          "소주·맥주 테이블 회전이 빠른 편",
-          "상권 선택에 따라 매출 편차가 큰 업태"
-        ],
-        support: "고기집 소주·맥주 회전에 맞춘 품목 구성 상담"
-      },
-      {
-        name: "가장맛있는족발", corp: "(주)가장맛있는족발", cat: "고기·한식",
-        badges: [["pub", "정보공개서 공시 검증"], ["zone", "폐점률 3.9%"]],
-        scale: "전국 373개 가맹점 · 월평균 5,250만 원 · 폐점률 3.9% (공시)",
-        points: [
-          "월매출 5,250만 원에 폐점률 3.9%의 안정형",
-          "홀·배달·주류를 함께 가져가는 구조",
-          "족발 안주에 막걸리·소주 동반 주문이 붙음"
-        ],
-        support: "족발 안주 페어링에 맞춘 막걸리·소주 라인 제안"
-      },
-      {
-        name: "두찜", corp: "(주)기영에프앤비", cat: "고기·한식",
-        badges: [["trade", "동림주류 거래 1개 지점"], ["pub", "정보공개서 공시 검증"]],
-        scale: "전국 627개 가맹점 · 창업비용 3,691만 원대 · 월평균 4,083만 원 (공시) / 부산범일점 거래 중",
-        points: [
-          "창업비용 3,691만 원대 대비 월매출 4,083만 원 (공시)",
-          "33㎡(10평) 소형 매장 기준으로 진입 부담이 낮음",
-          "소형 상가 업종 변경에 적합한 구조"
-        ],
-        support: "소형 매장 업종 변경 매칭과 주류·음료 패키지 상담"
-      },
-      {
-        name: "쿠우쿠우", corp: "초밥 뷔페", cat: "일식·뷔페·기타",
-        badges: [["trade", "동림주류 거래 1개 지점"]],
-        scale: "창원점 거래 중",
-        points: [
-          "뷔페형 매장은 테이블 체류가 길어 음료·주류 동반 주문이 꾸준함",
-          "가족·단체 손님 비중이 높아 병 단위 발주 상담이 유효",
-          "뷔페 동선에 맞춘 음료·주류 배치가 중요"
-        ],
-        support: "뷔페 매장 병 단위 발주와 정기 배송 상담"
-      },
-      {
-        name: "두끼", corp: "떡볶이 뷔페", cat: "일식·뷔페·기타",
-        badges: [["trade", "동림주류 거래 1개 지점"]],
-        scale: "창원유니시티점 거래 중",
-        points: [
-          "학생·가족 손님 중심의 떡볶이 뷔페",
-          "셀프 바 형태라 음료·주류 동선을 따로 두는 구성이 유효",
-          "지점 단위 소량 발주로 시작 가능"
-        ],
-        support: "뷔페 매장 음료·주류 동선 상담과 소량 발주"
-      },
-      {
-        name: "컴포즈커피", corp: "(주)컴포즈커피", cat: "일식·뷔페·기타",
-        badges: [["pub", "정보공개서 공시 검증"], ["zone", "부산 본사"]],
-        scale: "전국 2,649개 가맹점 · 월평균 2,266만 원 · 폐점률 1.2% (공시)",
-        points: [
-          "부산에 본사를 둔 영남 최다 가맹점 카페 브랜드",
-          "폐점률 1.2%로 안정형",
-          "주점·식당에서 카페로 업종을 바꿀 때 비교 대상"
-        ],
-        support: "업종 전환 검토 매장의 조건 비교 상담"
+        cost: "창업 비용(정보공개서 공시 참고) — 가맹비 550만 · 교육비 330만 · 보증금 0원 · 15평 기준 약 4,746만 원",
+        support: "치킨 안주에 맞춘 병맥주·소주·하이볼 라인 구성과 정기 배송 상담",
+        srcText: "https://xn--3e0b97h2yu2yi.kr/",
+        srcNote: "국제통닭.kr"
       }
     ];
 
@@ -2327,6 +2224,27 @@ window.GUIDE_DATA = {
       });
     }
 
+    function catList() {
+      var out = [], seen = {};
+      for (var i = 0; i < FR_BRANDS.length; i++) {
+        var c = FR_BRANDS[i].cat;
+        if (!seen[c]) { seen[c] = 1; out.push(c); }
+      }
+      return out;
+    }
+
+    function buildTabs() {
+      if (!tabs) return;
+      var html = '<button type="button" class="fr-tab on" role="tab" aria-selected="true" data-cat="전체">전체 (' + FR_BRANDS.length + ")</button>";
+      var cats = catList();
+      for (var i = 0; i < cats.length; i++) {
+        var n = 0;
+        for (var j = 0; j < FR_BRANDS.length; j++) if (FR_BRANDS[j].cat === cats[i]) n++;
+        html += '<button type="button" class="fr-tab" role="tab" aria-selected="false" data-cat="' + esc(cats[i]) + '">' + esc(cats[i]) + " (" + n + ")</button>";
+      }
+      tabs.innerHTML = html;
+    }
+
     function cardHTML(b) {
       var badges = '<span class="fr-badge cat">' + esc(b.cat) + "</span>";
       for (var i = 0; i < b.badges.length; i++) {
@@ -2334,14 +2252,27 @@ window.GUIDE_DATA = {
       }
       var pts = "";
       for (var j = 0; j < b.points.length; j++) pts += "<li>" + esc(b.points[j]) + "</li>";
-      return '<article class="fr-card">' +
+      var media = b.img
+        ? '<div class="fr-card-media"><img src="' + esc(b.img) + '" alt="' + esc(b.imgAlt) + '" loading="lazy" />' +
+          (b.imgCap ? '<span class="fr-card-cap">' + esc(b.imgCap) + "</span>" : "") + "</div>"
+        : "";
+      var cost = b.cost ? '<div class="fr-cost">' + esc(b.cost) + "</div>" : "";
+      var src = b.srcText
+        ? '<div class="fr-src"><span class="fr-src-label">🔗 출처 · 공식 홈페이지</span>' +
+          '<a href="' + esc(b.srcText) + '" target="_blank" rel="noopener noreferrer">' + esc(b.srcText) + "</a>" +
+          (b.srcNote ? '<span class="fr-src-note">' + esc(b.srcNote) + "</span>" : "") + "</div>"
+        : "";
+      return '<article class="fr-card">' + media +
+        '<div class="fr-card-body">' +
         '<div class="fr-card-head"><div class="fr-card-name">' + esc(b.name) + "</div>" +
         '<div class="fr-card-corp">' + esc(b.corp) + "</div></div>" +
         '<div class="fr-badges">' + badges + "</div>" +
         '<div class="fr-scale">' + esc(b.scale) + "</div>" +
         '<ul class="fr-points">' + pts + "</ul>" +
+        cost +
         '<div class="fr-support"><b>동림주류 지원</b>' + esc(b.support) + "</div>" +
-        "</article>";
+        src +
+        "</div></article>";
     }
 
     function render() {
@@ -2426,6 +2357,7 @@ window.GUIDE_DATA = {
       });
     }
 
+    buildTabs();
     render();
 
     if (location.hash === "#franchise") openWindow();
