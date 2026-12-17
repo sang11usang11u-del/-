@@ -981,21 +981,6 @@
       flex: 1 1 auto;
       padding: 14px 15px 15px;
     }
-    .fr-cost {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: rgba(142, 47, 60, 0.16);
-      border: 1px solid rgba(178, 66, 81, 0.42);
-      font-size: 11.5px;
-      font-weight: 700;
-      line-height: 1.6;
-      color: #f0d5d8;
-    }
-    .fr-cost-line:first-child { color: #f7c9ce; font-weight: 900; }
-    .fr-cost-line + .fr-cost-line { padding-top: 4px; border-top: 1px dashed rgba(255, 255, 255, 0.12); }
     .fr-src {
       display: flex;
       flex-wrap: wrap;
@@ -2176,11 +2161,6 @@ window.GUIDE_DATA = {
           "주류를 함께 취급해 객단가가 높은 편 — 본사 안내 기준 원가율 40% 내외",
           "가맹 계약 후 현장교육 5일 + 본사교육 2박 3일을 마치고 오픈"
         ],
-        cost: [
-          "개점 비용 (본사 창업안내 기준)",
-          "가맹비 300만 · 교육비 150~300만 · 시설비 15평 기준 6,350만",
-          "로열티 월 10만 · 보증금 100만 (단위 만 원, 매장 실측 후 확정)"
-        ],
         support: "거래 95개 지점의 품목·발주 데이터를 그대로 살린 주류 구성 / 창원·김해지사에서 가맹 상담 직접 연결",
         srcText: "https://tudari.co.kr/",
         srcNote: "tudari.co.kr"
@@ -2198,11 +2178,6 @@ window.GUIDE_DATA = {
           "최소 15평부터 시작 — 점주가 직접 시공·자재 구매 가능, 업종 변경 때 기존 인테리어와 자재 활용",
           "골뱅이무침·곱도리탕·국물닭발 등 세트 메뉴 구성으로 주류 매출을 함께 올리는 구조",
           "국내산 신선육을 주 3회 공급하고 염지 없이 가마솥에서 조리"
-        ],
-        cost: [
-          "창업 비용 (정보공개서 공시 기준)",
-          "가맹비 550만 · 교육비 330만 · 보증금 0원 · 15평 약 4,746만 원",
-          "본사 홈페이지 할인 적용 가맹비 500만·교육비 300만, 시설 포함 20평 6,550만·30평 8,200만 원"
         ],
         support: "치킨 안주에 맞춘 병맥주·소주·하이볼 라인 구성과 정기 배송 상담",
         srcText: "https://xn--3e0b97h2yu2yi.kr/",
@@ -2256,12 +2231,6 @@ window.GUIDE_DATA = {
         ? '<div class="fr-card-media"><img src="' + esc(b.img) + '" alt="' + esc(b.imgAlt) + '" loading="lazy" />' +
           (b.imgCap ? '<span class="fr-card-cap">' + esc(b.imgCap) + "</span>" : "") + "</div>"
         : "";
-      var cost = "";
-      if (b.cost && b.cost.length) {
-        var costLines = "";
-        for (var ci = 0; ci < b.cost.length; ci++) costLines += '<span class="fr-cost-line">' + esc(b.cost[ci]) + "</span>";
-        cost = '<div class="fr-cost">' + costLines + "</div>";
-      }
       var src = b.srcText
         ? '<div class="fr-src"><span class="fr-src-label">🔗 출처 · 공식 홈페이지</span>' +
           '<a href="' + esc(b.srcText) + '" target="_blank" rel="noopener noreferrer">' + esc(b.srcText) + "</a>" +
@@ -2274,7 +2243,6 @@ window.GUIDE_DATA = {
         '<div class="fr-badges">' + badges + "</div>" +
         '<div class="fr-scale">' + esc(b.scale) + "</div>" +
         '<ul class="fr-points">' + pts + "</ul>" +
-        cost +
         '<div class="fr-support"><b>동림주류 지원</b>' + esc(b.support) + "</div>" +
         src +
         "</div></article>";
