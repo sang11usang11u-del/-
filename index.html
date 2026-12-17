@@ -2316,7 +2316,6 @@ window.GUIDE_DATA = {
     var tabs = document.getElementById("frTabs");
     var openBtn = document.getElementById("frOpenBtn");
     var curCat = "전체";
-    var loadHash = false;
     var lastFocus = null;
 
     function esc(s) {
@@ -2383,18 +2382,12 @@ window.GUIDE_DATA = {
     }
 
     function requestClose() {
-      if (loadHash) {
-        loadHash = false;
-        try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
-        hideWindow();
-        return;
-      }
       hideWindow();
-      if (location.hash === "#franchise") {
-        try { history.back(); } catch (e) {
-          try { history.replaceState(null, "", location.pathname + location.search); } catch (e2) {}
-        }
+      if (location.hash !== "#franchise") return;
+      if (history.state && history.state.fr) {
+        try { history.back(); return; } catch (e) {}
       }
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e2) {}
     }
 
     function syncFromHash() {
@@ -2418,13 +2411,21 @@ window.GUIDE_DATA = {
     });
 
     window.addEventListener("hashchange", syncFromHash);
+    window.addEventListener("popstate", syncFromHash);
+
+    if (openBtn) {
+      openBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (location.hash !== "#franchise") {
+          try { history.pushState({ fr: 1 }, "", "#franchise"); } catch (err) { location.hash = "#franchise"; }
+        }
+        openWindow();
+      });
+    }
 
     render();
 
-    if (location.hash === "#franchise") {
-      loadHash = true;
-      openWindow();
-    }
+    if (location.hash === "#franchise") openWindow();
   })();
   </script>
   <script>
