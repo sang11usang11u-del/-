@@ -42,8 +42,15 @@ def render_cards(items: list[dict]) -> str:
             )
         src_text = esc(it.get("source", ""))
         src_url = it.get("sourceUrl", "")
+        src_links = it.get("sourceLinks") or []
         source_html = ""
-        if src_text or src_url:
+        if src_links:
+            inner = " · ".join(
+                f'<a href="{esc(lk.get("url", ""))}">{esc(lk.get("text", ""))}</a>'
+                for lk in src_links
+            )
+            source_html = f'<div class="source-row"><b>출처:</b> {inner}</div>'
+        elif src_text or src_url:
             if src_url:
                 source_html = (
                     f'<div class="source-row"><b>출처:</b> '
