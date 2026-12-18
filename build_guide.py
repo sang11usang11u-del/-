@@ -104,11 +104,13 @@ def main():
 
     index_html = (ROOT / "index.html").read_text(encoding="utf-8")
     cards_html = render_cards(data.get("items", []))
+    # 실전 가이드 목록은 #view-archive 전용 창 안에 있고, 목록 뒤에 <!-- /guideList --> 표시가 있다.
     new_index, n = re.subn(
-        r'<div class="list" id="guideList">.*?</div>\s*\n\s*<section class="new-sec"',
-        f'<div class="list" id="guideList">\n{cards_html}\n    </div>\n\n'
-        f'    <div class="part-sep sep-new" aria-hidden="true"></div>\n\n'
-        f'    <section class="new-sec"',
+        r'<div class="list" id="guideList">.*?</div>\s*\n\s*<!-- /guideList -->',
+        lambda _m: (
+            f'<div class="list" id="guideList">\n{cards_html}\n    </div>\n'
+            f'    <!-- /guideList -->'
+        ),
         index_html,
         count=1,
         flags=re.S,
