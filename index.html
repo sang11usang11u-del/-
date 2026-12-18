@@ -1428,6 +1428,23 @@
       color: #111214;
       box-shadow: 0 10px 24px rgba(232, 111, 44, 0.28);
     }
+    /* 1번 칸(오늘의 실전 가이드): 어두운 글자 아래 또렷한 밑줄 포인트 */
+    .tile-primary .tile-ul {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 8px;
+    }
+    .tile-primary .tile-ul::after {
+      content: "";
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: 0;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #111214, #3a1903);
+      box-shadow: 0 2px 5px rgba(17, 18, 20, 0.28);
+    }
     .home-tile:not(.tile-primary) {
       background: rgba(245, 183, 39, 0.1);
       color: #fff5e2;
@@ -1569,7 +1586,7 @@
         <div>
           <h1>첫 잔부터 추가 주문까지,<br><span class="hl">술이 팔리는 매장</span>의 준비</h1>
           <div class="hero-tiles" role="navigation" aria-label="주류 가이드 메뉴">
-            <button type="button" class="home-tile tile-primary" data-open="archive">오늘의 실전 가이드</button>
+            <button type="button" class="home-tile tile-primary" data-open="archive"><span class="tile-ul">오늘의 실전 가이드</span></button>
             <button type="button" class="home-tile" data-open="new-liquors">🆕 신상 주류 브리핑</button>
             <button type="button" class="home-tile" data-open="recommended-liquors">⭐ 추천 주류 라인업</button>
             <a class="home-tile tile-franchise" id="frOpenBtn" href="#franchise" aria-label="🏪 동림주류 검증 프랜차이즈 업종 변경"><span class="tile-line">🏪 동림주류 검증</span><span class="tile-line">프랜차이즈 업종 변경</span></a>
