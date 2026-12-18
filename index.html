@@ -26,15 +26,6 @@
       --gold-edge-soft: rgba(245, 183, 39, 0.34);
       --orange: #e86f2c;
       --ok: #38c172;
-      /* 주요 파트(섹션) 사이 상하 여백 — 모바일 52px, 데스크톱 76px */
-      --part-gap: 52px;
-      --part-line-pad: 38px;
-    }
-    @media (min-width: 760px) {
-      :root {
-        --part-gap: 76px;
-        --part-line-pad: 52px;
-      }
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -202,15 +193,12 @@
 
     /* Hero */
     .hero {
-      padding: 56px 16px 48px;
+      padding: 52px 16px 38px;
       background:
         radial-gradient(circle at 80% 10%, rgba(232, 111, 44, 0.16), transparent 45%),
         radial-gradient(circle at 15% 80%, rgba(229, 169, 60, 0.12), transparent 45%),
         var(--bg);
       border-bottom: 1px solid var(--line);
-    }
-    @media (min-width: 760px) {
-      .hero { padding: 64px 16px 64px; }
     }
     .hero-in {
       max-width: 960px;
@@ -302,7 +290,7 @@
     .wrap {
       max-width: 960px;
       margin: 0 auto;
-      padding: var(--part-gap) 16px 72px;
+      padding: 24px 16px 60px;
     }
     .controls {
       background: var(--bg-elev);
@@ -567,16 +555,16 @@
       text-align: center;
       font-size: 12.5px;
       color: var(--muted);
-      margin-top: var(--part-gap);
-      padding-top: var(--part-line-pad);
+      margin-top: 36px;
+      padding-top: 22px;
       border-top: 1px solid var(--line);
     }
     footer b { color: var(--cream); }
 
     /* New Liquors Section (Horizontal Scroll) */
     .new-sec {
-      margin-top: var(--part-gap);
-      padding-top: var(--part-line-pad);
+      margin-top: 42px;
+      padding-top: 32px;
       border-top: 1px solid var(--line);
       min-width: 0;
     }
@@ -786,7 +774,7 @@
     /* ── 추천 프랜차이즈 CTA + 전용 창 ───────────────────────────── */
     html.fr-open { overflow: hidden; }
     .fr-cta {
-      margin-top: var(--part-gap);
+      margin-top: 30px;
       border-radius: 22px;
       overflow: hidden;
       background:
@@ -1163,7 +1151,7 @@
 
     /* 명함 다운로드 & 지인 소개 샘플 주류 혜택 섹션 */
     .namecard-sec {
-      margin-top: var(--part-gap);
+      margin-top: 38px;
       padding: 24px 20px;
       border-radius: 22px;
       background: linear-gradient(155deg, rgba(240,192,101,0.14), rgba(224,90,43,0.12) 45%, rgba(20,25,35,0.96));
@@ -1264,7 +1252,7 @@
       text-align: center;
     }
     .rec-sec {
-      margin-top: var(--part-gap);
+      margin-top: 26px;
       background: linear-gradient(160deg, rgba(32, 36, 46, 0.96), rgba(20, 22, 27, 0.98));
       border: 1px solid rgba(229, 169, 60, 0.3);
       border-radius: 22px;
