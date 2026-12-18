@@ -1353,6 +1353,46 @@
       line-height: 1.5;
       color: #eef1f6;
     }
+
+    /* ── 파트별 컬러 구분선 ───────────────────────────────────────
+       각 파트 사이 여백 한가운데에 골드→오렌지 컬러 실선 1개.
+       높이 0px 기준 요소(.part-sep)의 ::before로만 그려서
+       기존 여백·패딩·카드 크기·문서 높이를 1px도 바꾸지 않는다. */
+    .part-sep {
+      position: relative;
+      height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .part-sep::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        rgba(245, 183, 39, 0) 0%,
+        rgba(245, 183, 39, 0.55) 7%,
+        #e5a93c 26%,
+        #f7c54f 50%,
+        #e86f2c 74%,
+        rgba(232, 111, 44, 0.55) 93%,
+        rgba(232, 111, 44, 0) 100%
+      );
+      box-shadow: 0 0 10px rgba(245, 183, 39, 0.3);
+    }
+    /* 위치: 다음 파트의 margin-top(42·26·38·30·36px) 정중앙.
+       신상 주류·푸터는 기존 1px 헤어라인 위에 그대로 겹쳐 선이 하나로 보이게 한다. */
+    .part-sep.sep-new::before { top: 40.5px; }
+    .part-sep.sep-rec::before { top: 11.5px; }
+    .part-sep.sep-card::before { top: 17.5px; }
+    .part-sep.sep-fr::before { top: 13.5px; }
+    .part-sep.sep-footer::before { top: 34.5px; }
   </style>
 </head>
 <body>
@@ -1419,6 +1459,8 @@
 <div class="empty" id="guideEmpty" style="display:none;">조건에 맞는 가이드가 아직 없어요.</div>
     </div>
 
+    <div class="part-sep sep-new" aria-hidden="true"></div>
+
     <section class="new-sec" id="new-liquors">
       <div class="sec-head">
         <div>
@@ -1434,6 +1476,8 @@
       <div class="liquor-track" id="liquorTrack"></div>
     </section>
 
+    <div class="part-sep sep-rec" aria-hidden="true"></div>
+
     <section class="rec-sec" id="recommended-liquors">
       <div class="sec-head">
         <div>
@@ -1444,6 +1488,8 @@
 
       <div class="rec-grid" id="recGrid"></div>
     </section>
+
+    <div class="part-sep sep-card" aria-hidden="true"></div>
 
     <section class="namecard-sec" id="namecard-share">
       <span class="namecard-badge">🎁 소개자 · 사장님 더블 감사 혜택</span>
@@ -1458,6 +1504,8 @@
       <div class="namecard-tip">위 버튼을 누르면 카톡·문자로 명함을 바로 보낼 수 있어요. 명함 이미지를 누르면 크게 볼 수 있습니다.</div>
     </section>
 
+    <div class="part-sep sep-fr" aria-hidden="true"></div>
+
     <section class="fr-cta" id="franchise">
       <a class="fr-cta-card" id="frOpenBtn" href="#franchise">
         <span class="fr-cta-media">
@@ -1469,6 +1517,8 @@
         </span>
       </a>
     </section>
+
+    <div class="part-sep sep-footer" aria-hidden="true"></div>
 
     <footer>
       <b>주류해결사 동림주류 · 주상돈 상무</b> (010-4554-4145)<br />

@@ -106,7 +106,9 @@ def main():
     cards_html = render_cards(data.get("items", []))
     new_index, n = re.subn(
         r'<div class="list" id="guideList">.*?</div>\s*\n\s*<section class="new-sec"',
-        f'<div class="list" id="guideList">\n{cards_html}\n    </div>\n\n    <section class="new-sec"',
+        f'<div class="list" id="guideList">\n{cards_html}\n    </div>\n\n'
+        f'    <div class="part-sep sep-new" aria-hidden="true"></div>\n\n'
+        f'    <section class="new-sec"',
         index_html,
         count=1,
         flags=re.S,
