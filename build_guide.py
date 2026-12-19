@@ -35,15 +35,20 @@ def render_cards(items: list[dict]) -> str:
         targets_html = "".join(
             f'<span class="target-tag">#{esc(tg)}</span>' for tg in it.get("targets", [])
         )
-        card_img = it.get("cardImage")
+        card_imgs = it.get("cardImages") or ([it["cardImage"]] if it.get("cardImage") else [])
         visual_html = ""
-        if card_img:
+        if card_imgs:
             # 그림 카드는 토글 없이 카드 안에 처음부터 보이게 한다(누르면 라이트박스로 확대).
-            visual_html = (
-                f'<div class="card-visual-box" id="vis-{it["id"]}">'
-                f'<img src="{esc(card_img)}" alt="{esc(it["title"])} 그림 카드" loading="lazy" />'
-                f"</div>"
-            )
+            total_imgs = len(card_imgs)
+            boxes = []
+            for img_idx, card_img in enumerate(card_imgs, 1):
+                alt_suffix = f"만화 {img_idx}/{total_imgs}" if total_imgs > 1 else "그림 카드"
+                boxes.append(
+                    f'<div class="card-visual-box" id="vis-{it["id"]}-{img_idx}">'
+                    f'<img src="{esc(card_img)}" alt="{esc(it["title"])} {alt_suffix}" loading="lazy" />'
+                    f"</div>"
+                )
+            visual_html = "\n".join(boxes)
         src_text = esc(it.get("source", ""))
         src_url = it.get("sourceUrl", "")
         src_links = it.get("sourceLinks") or []
@@ -141,6 +146,9 @@ def main():
     for it in data.get("items", []):
         if it.get("cardImage"):
             imgs.add(it["cardImage"])
+        for ci in it.get("cardImages", []):
+            if ci:
+                imgs.add(ci)
     for lq in data.get("newLiquors", []):
         if lq.get("image"):
             imgs.add(lq["image"])
