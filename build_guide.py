@@ -39,13 +39,11 @@ def render_cards(items: list[dict]) -> str:
         visual_html = ""
         if card_imgs:
             # 그림 카드는 토글 없이 카드 안에 처음부터 보이게 한다(누르면 라이트박스로 확대).
-            total_imgs = len(card_imgs)
             boxes = []
             for img_idx, card_img in enumerate(card_imgs, 1):
-                alt_suffix = f"만화 {img_idx}/{total_imgs}" if total_imgs > 1 else "그림 카드"
                 boxes.append(
                     f'<div class="card-visual-box" id="vis-{it["id"]}-{img_idx}">'
-                    f'<img src="{esc(card_img)}" alt="{esc(it["title"])} {alt_suffix}" loading="lazy" />'
+                    f'<img src="{esc(card_img)}" alt="{esc(it["title"])}" />'
                     f"</div>"
                 )
             visual_html = "\n".join(boxes)
@@ -142,7 +140,7 @@ def main():
     deploy_data = data_raw
     deploy_app = app_js
 
-    imgs = {"donglim_logo.jpg", "hero_truck.jpg", "liquor_wok_oneshot.jpg"}
+    imgs = {"donglim_logo.jpg", "hero_truck.jpg", "liquor_wok_oneshot.jpg", "namecard_joosangdon.jpg"}
     for it in data.get("items", []):
         if it.get("cardImage"):
             imgs.add(it["cardImage"])
